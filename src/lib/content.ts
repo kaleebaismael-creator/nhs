@@ -1,0 +1,241 @@
+export type SchoolPage = {
+  title: string;
+  eyebrow: string;
+  intro: string;
+  sections: { title: string; body: string; items?: string[] }[];
+  notice?: string;
+};
+
+export const schoolPages: Record<string, SchoolPage> = {
+  about: {
+    title: "A school community with room to grow.",
+    eyebrow: "About Nyamata High School",
+    intro:
+      "Nyamata High School is a secondary school in Nyamata, Bugesera District, Rwanda. This is the beginning of a clearer introduction to the school, its people and its purpose.",
+    notice:
+      "School leadership is reviewing this draft. Official history, mission, vision and values will be published after approval.",
+    sections: [
+      {
+        title: "A learning community",
+        body:
+          "A school is shaped by the curiosity of its learners, the care of its educators and the support of its wider community. We are preparing a fuller account of Nyamata High School’s approach to learning and student development.",
+      },
+      {
+        title: "Our story",
+        body:
+          "The school’s founding story and milestones have not yet been confirmed for publication.",
+      },
+      {
+        title: "Leadership & governance",
+        body:
+          "Leadership profiles and governance information will be added when the school has approved the details for public use.",
+      },
+    ],
+  },
+  academics: {
+    title: "Learning, with purpose.",
+    eyebrow: "Academics",
+    intro:
+      "Explore academic information for students and families. Official subject combinations and curriculum details are being confirmed before publication.",
+    notice:
+      "Academic offerings, subjects, entry requirements and assessment information require confirmation from school administration.",
+    sections: [
+      {
+        title: "Ordinary Level",
+        body:
+          "Information about the current Ordinary Level programme will be published after it has been checked and approved by the school.",
+      },
+      {
+        title: "Advanced Level",
+        body:
+          "Advanced Level combinations and their official subject lists are not yet confirmed for this website.",
+      },
+      {
+        title: "Teaching & learning",
+        body:
+          "The school’s teaching approach, academic guidance and study-support services will be described here once verified.",
+      },
+    ],
+  },
+  admissions: {
+    title: "Your next step starts with a conversation.",
+    eyebrow: "Admissions information",
+    intro:
+      "We want every family to have clear, current information before making an application. Official admissions guidance is being prepared with the school.",
+    notice:
+      "Application dates, eligibility, required documents, fees and payment procedures have not been confirmed. Please do not rely on unofficial information.",
+    sections: [
+      {
+        title: "Application guidance",
+        body:
+          "The school has not yet approved application steps or requirements for publication on this website.",
+      },
+      {
+        title: "Fees & payments",
+        body:
+          "No fee amounts or payment instructions are published here. Confirm all financial information directly with an authorized school representative.",
+      },
+      {
+        title: "Ask a question",
+        body:
+          "Online admissions inquiries are not enabled yet. Contact details will be added after they are confirmed by the school.",
+      },
+    ],
+  },
+  "student-life": {
+    title: "Learning continues beyond the classroom.",
+    eyebrow: "Student life",
+    intro:
+      "Student life is where interests, friendships and responsibility can take shape. The school is gathering approved information about its activities and opportunities.",
+    notice:
+      "Activities shown on this page are areas for future school-approved information, not confirmation that a specific club or programme currently operates.",
+    sections: [
+      {
+        title: "Find your interests",
+        body:
+          "Explore the kinds of activities the school may choose to feature as verified information becomes available.",
+        items: [
+          "Clubs and student organizations",
+          "Sports and recreation",
+          "Science, technology and innovation",
+          "Arts, culture and community engagement",
+        ],
+      },
+      {
+        title: "Student leadership",
+        body:
+          "Details about student leadership opportunities and responsibilities will be added when confirmed by school administration.",
+      },
+    ],
+  },
+  news: {
+    title: "The latest from our community.",
+    eyebrow: "News & stories",
+    intro:
+      "A home for school-approved news, stories and updates. Only reviewed and published information belongs here.",
+    sections: [],
+  },
+  events: {
+    title: "What's happening at school.",
+    eyebrow: "Events",
+    intro:
+      "Find upcoming events and important dates shared by the school. Dates and event details will appear here once they are confirmed and published.",
+    sections: [],
+  },
+  announcements: {
+    title: "Official notices, in one place.",
+    eyebrow: "Announcements",
+    intro:
+      "A notice board for current, school-approved communications. Expired and unpublished notices will not appear in the public list.",
+    sections: [],
+  },
+  gallery: {
+    title: "A window into school life.",
+    eyebrow: "Gallery",
+    intro:
+      "Approved photographs will be shared here once the school’s media review and consent process is in place.",
+    notice:
+      "No student or campus photographs are displayed until the school approves the images and confirms appropriate permissions.",
+    sections: [],
+  },
+  resources: {
+    title: "Useful documents and links.",
+    eyebrow: "Resources",
+    intro:
+      "Find school-approved documents for families and learners. Only resources cleared for public distribution will be listed.",
+    sections: [],
+  },
+  faq: {
+    title: "Questions, answered clearly.",
+    eyebrow: "Frequently asked questions",
+    intro:
+      "We are collecting verified answers to the questions families and learners ask most often.",
+    notice:
+      "School-specific answers will be published after review. For now, please contact the school through an officially confirmed channel.",
+    sections: [],
+  },
+  contact: {
+    title: "We’re here to help.",
+    eyebrow: "Contact",
+    intro:
+      "For accurate contact details, please check with the school directly. The public email address and telephone number previously listed online have not yet been confirmed for this website.",
+    notice:
+      "Online contact submissions are not enabled. We will not claim a message has been delivered until a secure submission service is configured.",
+    sections: [
+      {
+        title: "Location",
+        body:
+          "Nyamata, Bugesera District, Eastern Province, Rwanda. A verified street address and directions will be added when confirmed by school administration.",
+      },
+      {
+        title: "Social media",
+        body:
+          "Official social links will be listed here after the school verifies the accounts.",
+      },
+    ],
+  },
+  staff: {
+    title: "Meet the people behind the learning.",
+    eyebrow: "Staff & leadership",
+    intro:
+      "A directory of the people who make up Nyamata High School will be published when leadership has approved the profiles and photographs for sharing.",
+    notice:
+      "No staff names, biographies, photographs or personal contact details are published until authorized by the school.",
+    sections: [
+      {
+        title: "Directory in progress",
+        body:
+          "The school is preparing an approved directory. Professional details and contact information will only be included with appropriate authorization.",
+      },
+    ],
+  },
+  privacy: {
+    title: "Your privacy matters.",
+    eyebrow: "Privacy notice · Draft",
+    intro:
+      "This draft explains the principles the website is designed to follow. It is not a final legal policy and must be reviewed and approved by the school before launch.",
+    notice:
+      "Draft for school and legal review. No personal information should be submitted through this website until its forms and privacy arrangements are approved.",
+    sections: [
+      {
+        title: "Information & purpose",
+        body:
+          "When approved forms are enabled, the school should collect only information needed to respond to a request and explain how it will be used.",
+      },
+      {
+        title: "Retention & access",
+        body:
+          "Retention periods, authorized access and processes for requesting correction or deletion must be set by the school before collecting personal information.",
+      },
+      {
+        title: "Cookies & third parties",
+        body:
+          "This initial website does not require advertising trackers. Any analytics, embedded services or other third parties should be disclosed and approved before use.",
+      },
+    ],
+  },
+  accessibility: {
+    title: "A website for everyone.",
+    eyebrow: "Accessibility",
+    intro:
+      "We aim to make the school’s information clear and usable across devices, assistive technologies and different ways of navigating.",
+    sections: [
+      {
+        title: "Designed for access",
+        body:
+          "The site supports semantic page structure, keyboard navigation, visible focus, responsive text and reduced-motion preferences. We continue to improve it through testing.",
+      },
+      {
+        title: "Need help?",
+        body:
+          "An accessibility contact will be listed when the school confirms the appropriate contact channel.",
+      },
+    ],
+  },
+};
+
+export const searchablePages = Object.entries(schoolPages).map(([slug, page]) => ({
+  slug,
+  title: page.title,
+  description: page.intro,
+}));

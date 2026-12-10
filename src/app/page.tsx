@@ -1,0 +1,330 @@
+import Image from "next/image";
+import Link from "next/link";
+
+const pathways = [
+  {
+    number: "01",
+    label: "Learning",
+    title: "A strong foundation for what comes next.",
+    description:
+      "Explore academic information for learners and families, with official programme details added as they are confirmed.",
+    href: "/academics",
+    action: "Explore academics",
+  },
+  {
+    number: "02",
+    label: "Community",
+    title: "A school is shaped by the people in it.",
+    description:
+      "Discover more about Nyamata High School and the community it serves in Bugesera District.",
+    href: "/about",
+    action: "Meet our school",
+  },
+  {
+    number: "03",
+    label: "Your next step",
+    title: "Find clear admissions information.",
+    description:
+      "Read the latest guidance for families. Application requirements and dates will appear once approved.",
+    href: "/admissions",
+    action: "Admissions information",
+  },
+];
+
+const pillars = [
+  { label: "Academic Excellence", icon: "book" },
+  { label: "Holistic Development", icon: "community" },
+  { label: "Innovation & Creativity", icon: "innovation" },
+  { label: "Service to Community", icon: "service" },
+] as const;
+
+export default function Home() {
+  return (
+    <main id="main-content" className="home-page">
+      <section className="home-hero">
+        <div className="home-hero-inner">
+          <div className="home-hero-copy">
+            <p className="home-eyebrow">
+              <span aria-hidden="true" />
+              Nyamata · Bugesera · Rwanda
+            </p>
+            <h1>
+              Character
+              <br />
+              for life.
+              <br />
+              <em>Knowledge</em>
+              <br />
+              for what&apos;s next.
+            </h1>
+            <p className="home-hero-intro">
+              A school community in Nyamata, built around a simple belief:
+              character and knowledge belong together.
+            </p>
+            <div className="home-hero-actions">
+              <Link className="home-button home-button-dark" href="/about">
+                Discover Nyamata <span aria-hidden="true">↗</span>
+              </Link>
+              <Link className="home-secondary-link" href="/academics">
+                Explore academics <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <p className="home-motto-note">
+              <span aria-hidden="true">NHS</span>
+              A school for learners, families and community
+            </p>
+          </div>
+
+          <figure className="home-hero-photo">
+            <Image
+              src="/nyamata-students.webp"
+              alt="Nyamata High School students standing together outdoors"
+              fill
+              sizes="(max-width: 800px) 100vw, 100vw"
+              className="home-hero-image"
+            />
+            <figcaption className="home-photo-caption">
+              <span>Nyamata High School</span>
+              <strong>Character &amp; Knowledge</strong>
+              <span className="home-photo-mark" aria-hidden="true">↗</span>
+            </figcaption>
+            <span className="home-photo-frame" aria-hidden="true" />
+          </figure>
+        </div>
+      </section>
+
+      <section className="home-about" aria-labelledby="home-about-title">
+        <div className="home-about-inner">
+          <figure className="home-about-media">
+            <span className="home-about-accent" aria-hidden="true" />
+            <Image
+              src="/nyamata-about.webp"
+              alt="A speaker addressing students at a school gathering"
+              width={1152}
+              height={768}
+              sizes="(max-width: 760px) 88vw, 42vw"
+            />
+            <figcaption>A school community learning together</figcaption>
+          </figure>
+
+          <div className="home-about-content">
+            <p className="home-about-eyebrow">
+              <span aria-hidden="true" />
+              About Nyamata High School
+            </p>
+            <h2 id="home-about-title">
+              Education and
+              <br />
+              excellence.
+              <br />
+              <em>Shaping Futures.</em>
+            </h2>
+            <p className="home-about-subheading">Leaders for the future.</p>
+            <p className="home-about-description">
+              Nyamata High School is a centre of holistic individual and
+              professional development, committed to academic excellence,
+              integrity and innovation. We empower our students to think
+              critically, lead responsibly and contribute meaningfully to
+              society.
+            </p>
+
+            <div className="home-about-pillars" aria-label="Our four pillars">
+              {pillars.map((pillar) => (
+                <div className="home-about-pillar" key={pillar.label}>
+                  <span className="home-about-icon">
+                    <PillarIcon name={pillar.icon} />
+                  </span>
+                  <span className="home-about-pillar-label">{pillar.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <Link className="home-about-button" href="/about">
+              Learn More <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-identity" aria-label="School identity">
+        <div className="home-identity-inner">
+          <div>
+            <span className="home-identity-label">Rooted in</span>
+            <strong>Nyamata, Rwanda</strong>
+          </div>
+          <span className="home-identity-divider" aria-hidden="true" />
+          <div>
+            <span className="home-identity-label">Our motto</span>
+            <strong>Character &amp; Knowledge</strong>
+          </div>
+          <span className="home-identity-divider" aria-hidden="true" />
+          <div>
+            <span className="home-identity-label">Our focus</span>
+            <strong>Secondary education</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-pathways">
+        <div className="home-pathways-inner">
+          <div className="home-pathways-heading">
+            <div>
+              <div className="home-section-kicker home-section-kicker-light">
+                <span>02</span>
+                <span>Find your way</span>
+              </div>
+              <h2>
+                What brings
+                <br />
+                <em>you here?</em>
+              </h2>
+            </div>
+            <p>
+              Start with the information you need. We&apos;ll keep it thoughtful,
+              useful and up to date.
+            </p>
+          </div>
+          <div className="home-pathway-grid">
+            {pathways.map((pathway) => (
+              <article className="home-pathway-card" key={pathway.number}>
+                <div className="home-pathway-top">
+                  <span>{pathway.number}</span>
+                  <span>{pathway.label}</span>
+                </div>
+                <h3>{pathway.title}</h3>
+                <p>{pathway.description}</p>
+                <Link href={pathway.href}>
+                  {pathway.action}<span aria-hidden="true">↗</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-community">
+        <div className="home-community-inner">
+          <div className="home-section-kicker">
+            <span>03</span>
+            <span>Beyond the classroom</span>
+          </div>
+          <div className="home-community-grid">
+            <h2>
+              Learning is
+              <br />
+              <em>only the beginning.</em>
+            </h2>
+            <div className="home-community-copy">
+              <p>
+                Interests, friendships and new ideas all have a place in a
+                school community. Explore student life and the kinds of
+                experiences the school hopes to share as information is
+                confirmed.
+              </p>
+              <Link className="home-underlined-link" href="/student-life">
+                Explore student life <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </div>
+          <div className="home-wordmark" aria-hidden="true">
+            <span>CHARACTER</span>
+            <i />
+            <span>KNOWLEDGE</span>
+            <i />
+            <span>COMMUNITY</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-updates">
+        <div className="home-updates-inner">
+          <div className="home-section-kicker">
+            <span>04</span>
+            <span>From the school</span>
+          </div>
+          <div className="home-updates-heading">
+            <h2>News, when it matters.</h2>
+            <Link className="home-underlined-link" href="/announcements">
+              All notices <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className="home-updates-card">
+            <span className="home-update-symbol" aria-hidden="true">N.</span>
+            <div>
+              <p className="home-update-label">The noticeboard</p>
+              <h3>No public updates just yet.</h3>
+              <p>School-approved news and notices will be shared here.</p>
+            </div>
+            <Link href="/news" aria-label="Visit news and events">
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-visit">
+        <div className="home-visit-inner">
+          <div>
+            <p className="home-visit-label">Considering Nyamata?</p>
+            <h2>
+              Begin with a
+              <br />
+              <em>good conversation.</em>
+            </h2>
+            <p className="home-visit-copy">
+              Explore the admissions guidance currently available, or get in
+              touch once the school&apos;s official contact details are confirmed.
+            </p>
+          </div>
+          <Link className="home-button home-button-light" href="/admissions">
+            Admissions information <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function PillarIcon({ name }: { name: (typeof pillars)[number]["icon"] }) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === "book" && (
+        <>
+          <path d="M12 7v13" />
+          <path d="M12 8c-2.1-2-5.2-2.5-8-1.6v12c2.8-.9 5.9-.4 8 1.6" />
+          <path d="M12 8c2.1-2 5.2-2.5 8-1.6v12c-2.8-.9-5.9-.4-8 1.6" />
+        </>
+      )}
+      {name === "community" && (
+        <>
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3.5 19v-1.2a5.5 5.5 0 0 1 11 0V19" />
+          <path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 4.8V19" />
+        </>
+      )}
+      {name === "innovation" && (
+        <>
+          <path d="M9 18h6M10 21h4" />
+          <path d="M8.2 14.5A7 7 0 1 1 15.8 14.5c-.9.7-1.3 1.6-1.3 2.5h-5c0-.9-.4-1.8-1.3-2.5Z" />
+          <path d="M12 3v1M4.9 6l.8.7M19.1 6l-.8.7" />
+        </>
+      )}
+      {name === "service" && (
+        <>
+          <path d="m3 12 4-4 4 1 2-1 5 2-5.2 5.3a2 2 0 0 1-2.8 0L7 13.5" />
+          <path d="m3 12 3 6 3-1M21 12l-3 6-4-1" />
+          <path d="m8 10 2.5 2M11 9.5l2 2M14 9.5l2 2" />
+        </>
+      )}
+    </svg>
+  );
+}
