@@ -14,6 +14,8 @@ const pathways = [
     image: {
       src: "/nyamata-learning.webp",
       alt: "A speaker addressing students at a school gathering",
+      width: 1152,
+      height: 768,
     },
   },
   {
@@ -28,6 +30,8 @@ const pathways = [
     image: {
       src: "/nyamata-community.webp",
       alt: "Students seated together in a classroom",
+      width: 1365,
+      height: 768,
     },
   },
   {
@@ -39,7 +43,12 @@ const pathways = [
     href: "/admissions",
     action: "Admissions information",
     icon: "admissions",
-    image: null,
+    image: {
+      src: "/nyamata-admissions.webp",
+      alt: "Students participating during a classroom lesson",
+      width: 1152,
+      height: 768,
+    },
   },
   {
     number: "04",
@@ -50,7 +59,12 @@ const pathways = [
     href: "/student-life",
     action: "Explore student life",
     icon: "growth",
-    image: null,
+    image: {
+      src: "/nyamata-growth.webp",
+      alt: "Students gathered outdoors on a grassy field",
+      width: 1365,
+      height: 768,
+    },
   },
 ] as const;
 
@@ -59,6 +73,30 @@ const pillars = [
   { label: "Holistic Development", icon: "community" },
   { label: "Innovation & Creativity", icon: "innovation" },
   { label: "Service to Community", icon: "service" },
+] as const;
+
+const studentExperiences = [
+  {
+    number: "01",
+    title: "Student life",
+    description:
+      "Friendships, belonging and the everyday experiences that shape school life.",
+    href: "/student-life",
+  },
+  {
+    number: "02",
+    title: "Expression & leadership",
+    description:
+      "Opportunities to develop confidence, share ideas and take responsibility.",
+    href: "/student-life",
+  },
+  {
+    number: "03",
+    title: "Sports & community",
+    description:
+      "Participation, teamwork, personal growth and shared experiences.",
+    href: "/student-life",
+  },
 ] as const;
 
 export default function Home() {
@@ -118,7 +156,6 @@ export default function Home() {
               height={768}
               sizes="(max-width: 760px) 88vw, 42vw"
             />
-            <figcaption>A school community learning together</figcaption>
           </figure>
 
           <div className="home-about-content">
@@ -182,8 +219,8 @@ export default function Home() {
       <section className="home-pathways" aria-labelledby="home-pathways-title">
         <figure className="home-pathways-stage">
           <Image
-            src="/nyamata-pathways.webp"
-            alt="Five people seated together at a school gathering"
+            src="/nyamata-pathways-students.webp"
+            alt="Three students studying together at a table"
             width={1154}
             height={768}
             sizes="100vw"
@@ -224,8 +261,8 @@ export default function Home() {
                     className="home-pathway-image"
                     src={pathway.image.src}
                     alt={pathway.image.alt}
-                    width={1365}
-                    height={768}
+                    width={pathway.image.width}
+                    height={pathway.image.height}
                     sizes="(max-width: 560px) 88vw, (max-width: 800px) 40vw, 22vw"
                   />
                 )}
@@ -253,63 +290,107 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-community">
+      <section className="home-community" aria-labelledby="home-community-title">
         <div className="home-community-inner">
           <div className="home-section-kicker">
             <span>03</span>
-            <span>Beyond the classroom</span>
+            <span>— Beyond the classroom</span>
           </div>
           <div className="home-community-grid">
-            <h2>
-              Learning is
-              <br />
-              <em>only the beginning.</em>
+            <h2 id="home-community-title">
+              Learning is <em>more than</em> what happens in a classroom.
             </h2>
             <div className="home-community-copy">
               <p>
-                Interests, friendships and new ideas all have a place in a
-                school community. Explore student life and the kinds of
-                experiences the school hopes to share as information is
-                confirmed.
+                A school experience is shaped by more than lessons. It is found
+                in the friendships students build, the ideas they explore, the
+                responsibilities they embrace and the experiences they share.
               </p>
-              <Link className="home-underlined-link" href="/student-life">
-                Explore student life <span aria-hidden="true">↗</span>
-              </Link>
             </div>
           </div>
-          <div className="home-wordmark" aria-hidden="true">
-            <span>CHARACTER</span>
-            <i />
-            <span>KNOWLEDGE</span>
-            <i />
-            <span>COMMUNITY</span>
+
+          <div
+            className="home-experience-gallery"
+            role="group"
+            aria-label="Students spending time together outdoors"
+          >
+            <figure className="home-experience-photo home-experience-photo-main">
+              <span className="home-experience-accent" aria-hidden="true" />
+              <Image
+                src="/nyamata-students-bench.webp"
+                alt="Two students sitting together on a bench outdoors"
+                width={1365}
+                height={768}
+                sizes="(max-width: 568px) calc(84vw - 20px), 480px"
+                className="home-experience-image"
+              />
+            </figure>
           </div>
+
+          <nav
+            className="home-experience-links"
+            aria-label="Explore student experiences"
+          >
+            {studentExperiences.map((experience) => (
+              <Link
+                className="home-experience-link"
+                href={experience.href}
+                key={experience.number}
+              >
+                <span className="home-experience-number">
+                  {experience.number}
+                </span>
+                <span className="home-experience-link-copy">
+                  <span className="home-experience-link-title">
+                    {experience.title}
+                  </span>
+                  <span className="home-experience-link-description">
+                    {experience.description}
+                  </span>
+                </span>
+                <span className="home-experience-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 
       <section className="home-updates">
         <div className="home-updates-inner">
-          <div className="home-section-kicker">
-            <span>04</span>
-            <span>From the school</span>
-          </div>
-          <div className="home-updates-heading">
-            <h2>News, when it matters.</h2>
+          <div className="home-updates-intro">
+            <div className="home-section-kicker">
+              <span>04</span>
+              <span>From the school</span>
+            </div>
+            <div className="home-updates-heading">
+              <h2>
+                News, when it <em>matters.</em>
+              </h2>
+            </div>
             <Link className="home-underlined-link" href="/announcements">
               All notices <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <div className="home-updates-card">
-            <span className="home-update-symbol" aria-hidden="true">N.</span>
-            <div>
-              <p className="home-update-label">The noticeboard</p>
-              <h3>No public updates just yet.</h3>
-              <p>School-approved news and notices will be shared here.</p>
-            </div>
-            <Link href="/news" aria-label="Visit news and events">
-              <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
+          <Link
+            className="home-updates-card"
+            href="/announcements"
+            aria-label="View all school notices"
+          >
+            <span className="home-update-mark" aria-hidden="true">
+              <span className="home-update-symbol">N.</span>
+              <span className="home-update-mark-label">Official<br />notices</span>
+            </span>
+            <span className="home-updates-card-copy">
+              <span className="home-update-label">The noticeboard</span>
+              <span className="home-updates-card-title">No public updates just yet.</span>
+              <span className="home-updates-card-description">
+                School-approved news and notices will be shared here.
+              </span>
+            </span>
+            <span className="home-updates-card-action" aria-hidden="true">↗</span>
+          </Link>
         </div>
       </section>
 
