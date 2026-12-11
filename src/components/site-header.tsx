@@ -13,7 +13,7 @@ export function SiteHeader() {
         <Link className="brand" href="/" aria-label="Nyamata High School home">
           <Image
             className="brand-logo"
-            src="/logo%20nhs.jfif"
+            src="/nyamata-crest.webp"
             alt=""
             width={52}
             height={52}
