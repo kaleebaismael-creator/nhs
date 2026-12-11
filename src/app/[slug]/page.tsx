@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AcademicsContent } from "@/components/academics-content";
 import { schoolPages } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,7 +26,7 @@ export default async function InformationPage({ params }: Props) {
 
   return (
     <main id="main-content" className="inner-page">
-      <section className="page-hero">
+      <section className={`page-hero${slug === "academics" ? " page-hero-academics" : ""}`}>
         <div className="page-hero-content">
           <div className="breadcrumbs">
             <Link href="/">Home</Link><span aria-hidden="true">/</span><span>{page.eyebrow}</span>
@@ -33,11 +35,24 @@ export default async function InformationPage({ params }: Props) {
           <h1>{page.title}</h1>
           <p className="page-intro">{page.intro}</p>
         </div>
-        <div className="page-hero-aside" aria-hidden="true">
-          <span className="aside-big">N</span><span className="aside-small">NYAMATA<br />HIGH SCHOOL</span>
-        </div>
+        {slug === "academics" ? (
+          <figure className="page-hero-image">
+            <Image
+              src="/academics-hero.png"
+              alt="A Nyamata High School student receives a certificate during a school gathering."
+              width={1365}
+              height={768}
+              sizes="(max-width: 800px) 88vw, 48vw"
+              preload
+            />
+          </figure>
+        ) : (
+          <div className="page-hero-aside" aria-hidden="true">
+            <span className="aside-big">N</span><span className="aside-small">NYAMATA<br />HIGH SCHOOL</span>
+          </div>
+        )}
       </section>
-      <div className="page-content-wrap">
+      <div className={`page-content-wrap${slug === "academics" ? " academics-content-wrap" : ""}`}>
         <div className="page-content">
           {page.notice && (
             <div className="review-notice" role="note">
@@ -55,6 +70,8 @@ export default async function InformationPage({ params }: Props) {
                 {slug === "news" ? "View school notices" : "Contact the school"} <span aria-hidden="true">↗</span>
               </Link>
             </div>
+          ) : slug === "academics" ? (
+            <AcademicsContent />
           ) : (
             page.sections.map((section, index) => (
               <section className="content-section" key={section.title}>
@@ -72,12 +89,14 @@ export default async function InformationPage({ params }: Props) {
             ))
           )}
         </div>
-        <aside className="page-aside">
-          <span className="aside-label">EXPLORE MORE</span>
-          <Link href="/academics">Academics <span aria-hidden="true">↗</span></Link>
-          <Link href="/admissions">Admissions <span aria-hidden="true">↗</span></Link>
-          <Link href="/contact">Contact <span aria-hidden="true">↗</span></Link>
-        </aside>
+        {slug !== "academics" && (
+          <aside className="page-aside">
+            <span className="aside-label">EXPLORE MORE</span>
+            <Link href="/academics">Academics <span aria-hidden="true">↗</span></Link>
+            <Link href="/admissions">Admissions <span aria-hidden="true">↗</span></Link>
+            <Link href="/contact">Contact <span aria-hidden="true">↗</span></Link>
+          </aside>
+        )}
       </div>
     </main>
   );

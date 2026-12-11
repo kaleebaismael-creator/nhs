@@ -6,6 +6,66 @@ export type SchoolPage = {
   notice?: string;
 };
 
+export const academicsContent = {
+  curriculum: "Rwanda National Curriculum",
+  curriculumStatement:
+    "Nyamata High School follows the Rwanda National Curriculum across Ordinary Level and Advanced Level.",
+  ordinaryLevelDescription:
+    "Ordinary Level is the foundational stage of secondary education. It develops broad knowledge and essential competencies while preparing learners for Advanced Level.",
+  combinations: [
+    {
+      number: "01",
+      focus: "Science pathway",
+      title: "Mathematics, Physics, Chemistry and Biology",
+      subjects: ["Mathematics", "Physics", "Chemistry", "Biology"],
+      description:
+        "A science-focused pathway that develops scientific inquiry, analytical reasoning and problem-solving.",
+      image: {
+        src: "/academics-science.png",
+        alt: "Mathematical equations displayed on a dark background.",
+        width: 638,
+        height: 480,
+      },
+      variant: "science",
+    },
+    {
+      number: "02",
+      focus: "Interdisciplinary pathway",
+      title: "Mathematics, Physics, Economics and Geography",
+      subjects: ["Mathematics", "Physics", "Economics", "Geography"],
+      description:
+        "An interdisciplinary pathway connecting mathematical and scientific reasoning with economic understanding and geographical perspectives.",
+      image: {
+        src: "/academics-interdisciplinary.png",
+        alt: "Illustration connecting physics, space, light, sound and the Earth.",
+        width: 738,
+        height: 411,
+      },
+      variant: "interdisciplinary",
+    },
+    {
+      number: "03",
+      focus: "Arts and humanities",
+      title: "Arts and Humanities",
+      subjects: ["Literature in English", "Psychology", "Geography", "History"],
+      description:
+        "A pathway exploring human behaviour, literature, societies, historical developments and the world around us.",
+      image: {
+        src: "/academics-humanities.png",
+        alt: "An open book with round glasses resting across its pages.",
+        width: 1365,
+        height: 768,
+      },
+      variant: "humanities",
+    },
+  ],
+  international: {
+    headline: "A School Without Borders.",
+    description:
+      "Nyamata High School welcomes students from throughout Rwanda and internationally. All learners follow the Rwanda National Curriculum.",
+  },
+} as const;
+
 export const schoolPages: Record<string, SchoolPage> = {
   about: {
     title: "A school community with room to grow.",
@@ -36,26 +96,8 @@ export const schoolPages: Record<string, SchoolPage> = {
     title: "Learning, with purpose.",
     eyebrow: "Academics",
     intro:
-      "Explore academic information for students and families. Official subject combinations and curriculum details are being confirmed before publication.",
-    notice:
-      "Academic offerings, subjects, entry requirements and assessment information require confirmation from school administration.",
-    sections: [
-      {
-        title: "Ordinary Level",
-        body:
-          "Information about the current Ordinary Level programme will be published after it has been checked and approved by the school.",
-      },
-      {
-        title: "Advanced Level",
-        body:
-          "Advanced Level combinations and their official subject lists are not yet confirmed for this website.",
-      },
-      {
-        title: "Teaching & learning",
-        body:
-          "The school’s teaching approach, academic guidance and study-support services will be described here once verified.",
-      },
-    ],
+      "Nyamata High School follows the Rwanda National Curriculum, offering Ordinary Level and Advanced Level programmes.",
+    sections: [],
   },
   admissions: {
     title: "Your next step starts with a conversation.",

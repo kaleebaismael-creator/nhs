@@ -1,0 +1,136 @@
+metadata:
+  generated: "2026-12-11"
+  source_spec: "User-provided confirmed academic information"
+  target_plan: "docs/academics-implementation-plan.md"
+
+summary:
+  total_requirements: 9
+  covered_requirements: 9
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Identify Rwanda National Curriculum and O/A Levels"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Foundational content"
+      items:
+        - item_id: "1.1"
+          description: "Add confirmed curriculum and level data"
+        - item_id: "2.1"
+          description: "Present the curriculum identity and programs"
+    notes: ""
+  - req_id: "REQ-002"
+    req_description: "Describe O Level as foundational without inventing subjects"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Academic pathways"
+      items:
+        - item_id: "1.1"
+          description: "Add the confirmed O Level description"
+        - item_id: "2.1"
+          description: "Present O Level as a foundation"
+    notes: ""
+  - req_id: "REQ-003"
+    req_description: "Present the Mathematics, Physics, Chemistry and Biology combination"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Academic pathways"
+      items:
+        - item_id: "1.1"
+          description: "Add the exact science combination data"
+        - item_id: "2.1"
+          description: "Render its card and supplied description"
+        - item_id: "2.2"
+          description: "Style the responsive program cards"
+    notes: ""
+  - req_id: "REQ-004"
+    req_description: "Present the Mathematics, Physics, Economics and Geography combination"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Academic pathways"
+      items:
+        - item_id: "1.1"
+          description: "Add the exact interdisciplinary combination data"
+        - item_id: "2.1"
+          description: "Render its card and supplied description"
+        - item_id: "2.2"
+          description: "Style the responsive program cards"
+    notes: ""
+  - req_id: "REQ-005"
+    req_description: "Present the Arts and Humanities combination and exact subjects"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Academic pathways"
+      items:
+        - item_id: "1.1"
+          description: "Add the exact Arts and Humanities data"
+        - item_id: "2.1"
+          description: "Render its card and supplied description"
+        - item_id: "2.2"
+          description: "Style the responsive program cards"
+    notes: ""
+  - req_id: "REQ-006"
+    req_description: "Distinguish combination cards by content and place supplied photos in the hero and all pathway cards"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Academic pathways"
+      items:
+        - item_id: "2.1"
+          description: "Create three cards with supplied imagery in the hero and each pathway card"
+        - item_id: "2.2"
+          description: "Add responsive card styling"
+    notes: "Use each user-provided pathway image in its corresponding card."
+  - req_id: "REQ-007"
+    req_description: "Welcome students from throughout Rwanda and internationally under the specified headline"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "International welcome"
+      items:
+        - item_id: "3.1"
+          description: "Add the A School Without Borders section without a separate curriculum claim"
+    notes: ""
+  - req_id: "REQ-008"
+    req_description: "Preserve design system, header, footer, and responsive behavior"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "Polish and validation"
+      items:
+        - item_id: "2.1"
+          description: "Isolate Academics rendering to its route"
+        - item_id: "2.2"
+          description: "Reuse design tokens and responsive patterns"
+        - item_id: "4.1"
+          description: "Verify shared elements and responsive layouts"
+    notes: ""
+  - req_id: "REQ-009"
+    req_description: "Avoid unconfirmed subjects and school claims"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "Polish and validation"
+      items:
+        - item_id: "1.1"
+          description: "Use only confirmed academic data"
+        - item_id: "3.1"
+          description: "Avoid unsupported curriculum/admissions claims"
+        - item_id: "4.1"
+          description: "Validate content against the confirmed source"
+    notes: ""
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings: []

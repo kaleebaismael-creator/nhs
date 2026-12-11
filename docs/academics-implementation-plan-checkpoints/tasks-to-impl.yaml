@@ -1,0 +1,218 @@
+metadata:
+  generated: "2026-12-11"
+  source_tasks: "docs/academics-implementation-plan.md"
+  last_updated: "2026-12-11"
+
+summary:
+  total_tasks: 6
+  completed_tasks: 6
+  in_progress_tasks: 0
+  pending_tasks: 0
+  completion_percentage: 100.0
+
+tasks:
+  - task_id: "T001"
+    description: "Add confirmed curriculum, O Level, and A Level data"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/lib/content.ts"
+          changes:
+            - line_start: 9
+              line_end: 69
+              change_type: "added"
+              description: "Added the exact curriculum statement, O Level description, three combination records, subject lists, descriptions, and image metadata."
+            - line_start: 95
+              line_end: 102
+              change_type: "modified"
+              description: "Replaced the Academics placeholders with confirmed summary content."
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run lint; npx tsc --noEmit; npm run build; browser content check"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Rendered card subjects match the three confirmed lists."
+    upstream_trace:
+      plan_item: "1.1"
+      requirements: ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-009"]
+      full_trace: "REQ-001..REQ-005,REQ-009 -> Phase-1.1 -> T001 -> src/lib/content.ts"
+
+  - task_id: "T002"
+    description: "Build the curriculum, O Level, and photo-card presentation"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/components/academics-content.tsx"
+          changes:
+            - line_start: 1
+              line_end: 69
+              change_type: "added"
+              description: "Created the curriculum identity, O Level foundation, and three A Level cards; supplied images appear in the hero and all three cards."
+        - file: "public/academics-hero.png"
+          changes:
+            - line_start: 1
+              line_end: 1
+              change_type: "added"
+              description: "Added the user-provided photo for the Academics hero."
+        - file: "public/academics-science.png"
+          changes:
+            - line_start: 1
+              line_end: 1
+              change_type: "added"
+              description: "Added the user-provided mathematics photo for the science pathway card."
+        - file: "public/academics-interdisciplinary.png"
+          changes:
+            - line_start: 1
+              line_end: 1
+              change_type: "added"
+              description: "Added the user-provided physics illustration for the interdisciplinary pathway card."
+        - file: "public/academics-humanities.png"
+          changes:
+            - line_start: 1
+              line_end: 1
+              change_type: "added"
+              description: "Added the user-provided open-book image for the Arts and Humanities card."
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run lint; npx tsc --noEmit; npm run build; browser content and image check"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "The hero and all three pathway images load in the browser."
+
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-006", "REQ-008", "REQ-009"]
+      full_trace: "REQ-001..REQ-006,REQ-008,REQ-009 -> Phase-2.1 -> T002 -> src/components/academics-content.tsx"
+
+  - task_id: "T003"
+    description: "Render the component only on /academics"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/app/[slug]/page.tsx"
+          changes:
+            - line_start: 4
+              line_end: 4
+              change_type: "modified"
+              description: "Imported the page-specific Academics component."
+            - line_start: 41
+              line_end: 91
+              change_type: "modified"
+              description: "Added the Academics-only content branch, full-width layout, and hero photo while retaining generic rendering and the aside on other routes."
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run build; browser route check on /academics and /about"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "The /about page retains its three generic sections, aside, header, and footer."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-006", "REQ-008", "REQ-009"]
+      full_trace: "REQ-001..REQ-006,REQ-008,REQ-009 -> Phase-2.1 -> T003 -> src/app/[slug]/page.tsx"
+
+  - task_id: "T004"
+    description: "Add responsive Academics styling"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/app/globals.css"
+          changes:
+            - line_start: 2014
+              line_end: 2255
+              change_type: "added"
+              description: "Added scoped curriculum, level, science-card image, hero-photo, and international-section styles, with desktop, tablet, mobile, and reduced-motion behavior."
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run lint; npx tsc --noEmit; npm run build; browser viewport checks at 1440px, 900px, and 390px"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "No horizontal overflow; card grid adapts from three columns to two and then one. Supplied hero and all pathway images load."
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-003", "REQ-004", "REQ-005", "REQ-006", "REQ-008", "REQ-009"]
+      full_trace: "REQ-003..REQ-006,REQ-008,REQ-009 -> Phase-2.2 -> T004 -> src/app/globals.css"
+
+  - task_id: "T005"
+    description: "Add the international welcome section"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/components/academics-content.tsx"
+          changes:
+            - line_start: 62
+              line_end: 66
+              change_type: "added"
+              description: "Added the exact headline and confirmed welcome message, with the Rwanda National Curriculum retained."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Browser content check on /academics"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "The copy welcomes students throughout Rwanda and internationally without claiming a separate curriculum."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-007", "REQ-008", "REQ-009"]
+      full_trace: "REQ-007..REQ-009 -> Phase-3.1 -> T005 -> src/components/academics-content.tsx"
+
+  - task_id: "T006"
+    description: "Verify factual accuracy, route behavior, and responsive presentation"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "docs/academics-implementation-plan.md"
+          changes:
+            - line_start: 176
+              line_end: 190
+              change_type: "modified"
+              description: "Marked all six implementation tasks complete."
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run lint -- src/lib/content.ts src/app/[slug]/page.tsx src/components/academics-content.tsx; npx tsc --noEmit; npm run build; responsive browser checks"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Lint, type-check, production build, exact rendered content, image loading, responsive layouts, and generic /about rendering were verified. No automated test script is defined."
+    upstream_trace:
+      plan_item: "4.1"
+      requirements: ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-006", "REQ-007", "REQ-008", "REQ-009"]
+      full_trace: "REQ-001..REQ-009 -> Phase-4.1 -> T006 -> lint, TypeScript, production build, and browser validation"
+
+pending_tasks: []
+untracked_changes: []
+
+traceability_chain:
+  - chain_id: "TRACE-ACADEMICS-001"
+    requirement: "REQ-001 through REQ-009"
+    plan_phase: "Phases 1-4"
+    plan_item: "1.1, 2.1, 2.2, 3.1, 4.1"
+    tasks: ["T001", "T002", "T003", "T004", "T005", "T006"]
+    files:
+      - "src/lib/content.ts"
+      - "src/components/academics-content.tsx"
+      - "src/app/[slug]/page.tsx"
+      - "src/app/globals.css"
+    status: "complete"
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "The Next.js 16 development browser logs an instant-shell URL-data diagnostic on the existing async /[slug] route; the production build and route rendering pass."
+  blocking_issues: []
