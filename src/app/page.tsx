@@ -7,29 +7,42 @@ const pathways = [
     label: "Learning",
     title: "A strong foundation for what comes next.",
     description:
-      "Explore academic information for learners and families, with official programme details added as they are confirmed.",
+      "Explore academic information for learners and families. Programme details will be shared as they are confirmed.",
     href: "/academics",
     action: "Explore academics",
+    icon: "book",
   },
   {
     number: "02",
     label: "Community",
     title: "A school is shaped by the people in it.",
     description:
-      "Discover more about Nyamata High School and the community it serves in Bugesera District.",
+      "Discover Nyamata High School and the community it serves in Bugesera District.",
     href: "/about",
     action: "Meet our school",
+    icon: "community",
   },
   {
     number: "03",
-    label: "Your next step",
+    label: "Admissions",
     title: "Find clear admissions information.",
     description:
-      "Read the latest guidance for families. Application requirements and dates will appear once approved.",
+      "Read approved guidance. Application requirements and dates will be shared once confirmed.",
     href: "/admissions",
     action: "Admissions information",
+    icon: "admissions",
   },
-];
+  {
+    number: "04",
+    label: "Growth",
+    title: "Build skills. Unlock opportunities.",
+    description:
+      "Explore student life as verified information about activities and opportunities becomes available.",
+    href: "/student-life",
+    action: "Explore student life",
+    icon: "growth",
+  },
+] as const;
 
 const pillars = [
   { label: "Academic Excellence", icon: "book" },
@@ -165,15 +178,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-pathways">
+      <section className="home-pathways" aria-labelledby="home-pathways-title">
         <div className="home-pathways-inner">
           <div className="home-pathways-heading">
             <div>
-              <div className="home-section-kicker home-section-kicker-light">
+              <div className="home-section-kicker">
                 <span>02</span>
                 <span>Find your way</span>
               </div>
-              <h2>
+              <h2 id="home-pathways-title">
                 What brings
                 <br />
                 <em>you here?</em>
@@ -187,18 +200,36 @@ export default function Home() {
           <div className="home-pathway-grid">
             {pathways.map((pathway) => (
               <article className="home-pathway-card" key={pathway.number}>
+                <span className="home-pathway-number" aria-hidden="true">
+                  {pathway.number}
+                </span>
                 <div className="home-pathway-top">
-                  <span>{pathway.number}</span>
-                  <span>{pathway.label}</span>
+                  <span className="home-pathway-icon">
+                    <PathwayIcon name={pathway.icon} />
+                  </span>
+                  <span className="home-pathway-label">{pathway.label}</span>
                 </div>
                 <h3>{pathway.title}</h3>
                 <p>{pathway.description}</p>
                 <Link href={pathway.href}>
-                  {pathway.action}<span aria-hidden="true">↗</span>
+                  {pathway.action}
+                  <span aria-hidden="true">↗</span>
                 </Link>
               </article>
             ))}
           </div>
+        </div>
+        <div className="home-pathways-transition" aria-hidden="true">
+          <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+            <path
+              className="home-pathways-transition-fill"
+              d="M0 17 C320 54 1120 54 1440 17 L1440 64 L0 64 Z"
+            />
+            <path
+              className="home-pathways-transition-line"
+              d="M0 17 C320 54 1120 54 1440 17"
+            />
+          </svg>
         </div>
       </section>
 
@@ -282,6 +313,49 @@ export default function Home() {
         </div>
       </section>
     </main>
+  );
+}
+
+function PathwayIcon({ name }: { name: (typeof pathways)[number]["icon"] }) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === "book" && (
+        <>
+          <path d="M12 7v13" />
+          <path d="M12 8c-2.1-2-5.2-2.5-8-1.6v12c2.8-.9 5.9-.4 8 1.6" />
+          <path d="M12 8c2.1-2 5.2-2.5 8-1.6v12c-2.8-.9-5.9-.4-8 1.6" />
+        </>
+      )}
+      {name === "community" && (
+        <>
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3.5 19v-1.2a5.5 5.5 0 0 1 11 0V19" />
+          <path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 4.8V19" />
+        </>
+      )}
+      {name === "admissions" && (
+        <>
+          <path d="M5 4.5h10l4 4V20H5z" />
+          <path d="M15 4.5V9h4M8 13h8M8 16.5h6" />
+        </>
+      )}
+      {name === "growth" && (
+        <>
+          <path d="M4 19V5M4 19h16" />
+          <path d="m7 15 4-4 3 2 5-6" />
+          <path d="M15.5 7H19v3.5" />
+        </>
+      )}
+    </svg>
   );
 }
 
