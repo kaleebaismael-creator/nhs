@@ -11,6 +11,10 @@ const pathways = [
     href: "/academics",
     action: "Explore academics",
     icon: "book",
+    image: {
+      src: "/nyamata-learning.webp",
+      alt: "A speaker addressing students at a school gathering",
+    },
   },
   {
     number: "02",
@@ -21,6 +25,10 @@ const pathways = [
     href: "/about",
     action: "Meet our school",
     icon: "community",
+    image: {
+      src: "/nyamata-community.webp",
+      alt: "Students seated together in a classroom",
+    },
   },
   {
     number: "03",
@@ -31,6 +39,7 @@ const pathways = [
     href: "/admissions",
     action: "Admissions information",
     icon: "admissions",
+    image: null,
   },
   {
     number: "04",
@@ -41,6 +50,7 @@ const pathways = [
     href: "/student-life",
     action: "Explore student life",
     icon: "growth",
+    image: null,
   },
 ] as const;
 
@@ -209,6 +219,16 @@ export default function Home() {
                   </span>
                   <span className="home-pathway-label">{pathway.label}</span>
                 </div>
+                {pathway.image && (
+                  <Image
+                    className="home-pathway-image"
+                    src={pathway.image.src}
+                    alt={pathway.image.alt}
+                    width={1365}
+                    height={768}
+                    sizes="(max-width: 560px) 88vw, (max-width: 800px) 40vw, 22vw"
+                  />
+                )}
                 <h3>{pathway.title}</h3>
                 <p>{pathway.description}</p>
                 <Link href={pathway.href}>
