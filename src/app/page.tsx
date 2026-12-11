@@ -82,10 +82,6 @@ export default function Home() {
                 Explore academics <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <p className="home-motto-note">
-              <span aria-hidden="true">NHS</span>
-              A school for learners, families and community
-            </p>
           </div>
 
           <figure className="home-hero-photo">
@@ -96,11 +92,6 @@ export default function Home() {
               sizes="(max-width: 800px) 100vw, 100vw"
               className="home-hero-image"
             />
-            <figcaption className="home-photo-caption">
-              <span>Nyamata High School</span>
-              <strong>Character &amp; Knowledge</strong>
-              <span className="home-photo-mark" aria-hidden="true">↗</span>
-            </figcaption>
             <span className="home-photo-frame" aria-hidden="true" />
           </figure>
         </div>
@@ -179,24 +170,33 @@ export default function Home() {
       </section>
 
       <section className="home-pathways" aria-labelledby="home-pathways-title">
-        <div className="home-pathways-inner">
-          <div className="home-pathways-heading">
-            <div>
-              <div className="home-section-kicker">
-                <span>02</span>
-                <span>Find your way</span>
+        <figure className="home-pathways-stage">
+          <Image
+            src="/nyamata-pathways.webp"
+            alt="Five people seated together at a school gathering"
+            width={1154}
+            height={768}
+            sizes="100vw"
+            className="home-pathways-stage-image"
+          />
+          <figcaption className="home-pathways-stage-caption">
+            <div className="home-pathways-heading">
+              <div>
+                <div className="home-section-kicker home-section-kicker-light">
+                  <span>02</span>
+                  <span>Find your way</span>
+                </div>
+                <h2 id="home-pathways-title">
+                  What brings
+                  <br />
+                  <em>you here?</em>
+                </h2>
               </div>
-              <h2 id="home-pathways-title">
-                What brings
-                <br />
-                <em>you here?</em>
-              </h2>
             </div>
-            <p>
-              Start with the information you need. We&apos;ll keep it thoughtful,
-              useful and up to date.
-            </p>
-          </div>
+          </figcaption>
+        </figure>
+
+        <div className="home-pathways-inner">
           <div className="home-pathway-grid">
             {pathways.map((pathway) => (
               <article className="home-pathway-card" key={pathway.number}>

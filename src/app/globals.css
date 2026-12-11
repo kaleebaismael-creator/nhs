@@ -761,25 +761,6 @@ h1, h2, h3, p { margin-top: 0; }
   margin-left: .4rem;
   color: var(--green);
 }
-.home-motto-note {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin: 2.4rem 0 0;
-  color: #e1e8e2;
-  font-size: .62rem;
-  letter-spacing: .035em;
-}
-.home-motto-note > span {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(231, 217, 168, .7);
-  color: #e7d9a8;
-  font-family: var(--serif);
-  font-size: .64rem;
-}
 .home-hero-photo {
   position: absolute;
   inset: 0;
@@ -798,47 +779,6 @@ h1, h2, h3, p { margin-top: 0; }
   background: linear-gradient(90deg, rgba(7, 25, 24, .93) 0%, rgba(7, 25, 24, .81) 34%, rgba(7, 25, 24, .45) 61%, rgba(7, 25, 24, .12) 100%);
   content: "";
   pointer-events: none;
-}
-.home-hero-photo::after {
-  position: absolute;
-  inset: 58% 0 0;
-  background: linear-gradient(transparent, rgba(7, 23, 24, .52));
-  content: "";
-  pointer-events: none;
-}
-.home-photo-caption {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 1.2rem;
-  left: 1.35rem;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  color: white;
-}
-.home-photo-caption > span:first-child {
-  grid-column: 1 / -1;
-  margin-bottom: .35rem;
-  color: #e7d9a8;
-  font-size: .57rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.home-photo-caption strong {
-  font-family: var(--serif);
-  font-size: clamp(1.35rem, 2.1vw, 2rem);
-  font-weight: 400;
-  letter-spacing: -.02em;
-}
-.home-photo-mark {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, .6);
-  border-radius: 50%;
 }
 .home-photo-frame {
   position: absolute;
@@ -939,49 +879,82 @@ h1, h2, h3, p { margin-top: 0; }
 .home-pathways {
   position: relative;
   isolation: isolate;
-  padding: clamp(5rem, 7vw, 7.2rem) 0 7.1rem;
+  padding: 0 0 7.1rem;
   color: var(--ink);
   background: linear-gradient(180deg, #fffefa 0%, #f9f8f3 100%);
 }
 .home-pathways::before {
   position: absolute;
   z-index: -1;
-  inset: 0 0 2.5rem auto;
+  inset: auto 0 2.5rem auto;
   width: min(440px, 65vw);
+  height: 40%;
   background: url("/nyamata-crest.webp") no-repeat right center / contain;
   content: "";
   opacity: .045;
   pointer-events: none;
 }
+.home-pathways-stage {
+  position: relative;
+  min-height: 570px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--navy);
+}
+.home-pathways-stage-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+}
+.home-pathways-stage::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 28, 51, .86) 0%, rgba(10, 28, 51, .7) 36%, rgba(10, 28, 51, .14) 100%),
+    linear-gradient(0deg, rgba(10, 28, 51, .45), transparent 58%);
+  content: "";
+  pointer-events: none;
+}
+.home-pathways-stage-caption {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 88%);
+  min-height: 570px;
+  margin: 0 auto;
+  padding: 4rem 0 8.5rem;
+  display: flex;
+  align-items: center;
+}
 .home-pathways-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(1180px, 88%);
-  margin: 0 auto;
+  margin: -5.2rem auto 0;
 }
 .home-pathways-heading {
+  width: 100%;
+  max-width: 1040px;
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 3rem;
-  margin-bottom: 2.4rem;
 }
-.home-pathways .home-section-kicker { color: #65705f; }
-.home-pathways .home-section-kicker > span:first-child { color: #987638; }
+.home-pathways .home-section-kicker { color: rgba(255, 254, 250, .88); }
+.home-pathways .home-section-kicker > span:first-child { color: #e4c879; }
 .home-pathways-heading h2 {
   margin-top: 1.35rem;
-  color: var(--navy);
+  color: #fffefa;
 }
 .home-pathways-heading h2 em {
-  color: #a17d3d;
+  color: #e4c879;
   font-style: italic;
-}
-.home-pathways-heading > p {
-  max-width: 360px;
-  margin: 0 0 .45rem;
-  color: #59656f;
-  font-size: .86rem;
-  line-height: 1.8;
 }
 .home-pathway-grid {
   display: grid;
@@ -1291,7 +1264,6 @@ h1, h2, h3, p { margin-top: 0; }
   .home-hero h1 em { color: var(--green); }
   .home-hero-intro { color: #53615b; }
   .home-secondary-link { color: var(--navy); }
-  .home-motto-note { color: #6b756f; }
   .home-hero-photo {
     position: relative;
     grid-column: 1;
@@ -1301,9 +1273,7 @@ h1, h2, h3, p { margin-top: 0; }
     background: #d7d4ca;
   }
   .home-hero-photo::before { background: linear-gradient(90deg, rgba(7, 25, 24, .35), transparent 72%); }
-  .home-hero-photo::after { inset: 45% 0 0; }
   .home-photo-frame { inset: 10px; }
-  .home-photo-caption { right: 0; bottom: 1rem; left: 0; }
   .home-identity-inner {
     min-height: 85px;
     gap: 1.1rem;
@@ -1315,7 +1285,9 @@ h1, h2, h3, p { margin-top: 0; }
     grid-template-columns: 1fr;
     gap: 1.4rem;
   }
-  .home-pathways { padding: 5rem 0 6rem; }
+  .home-pathways { padding-bottom: 6rem; }
+  .home-pathways-stage,
+  .home-pathways-stage-caption { min-height: 500px; }
   .home-pathways-heading { gap: 2rem; }
   .home-pathway-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-pathway-card { min-height: 300px; padding: 1.3rem; }
@@ -1348,7 +1320,6 @@ h1, h2, h3, p { margin-top: 0; }
   .home-hero-intro { color: #53615b; }
   .home-hero-actions { gap: 1rem; margin-top: 1.25rem; }
   .home-button { min-height: 45px; padding: .7rem .85rem; gap: .7rem; font-size: .65rem; }
-  .home-motto-note { margin-top: 1.25rem; color: #6b756f; font-size: .55rem; }
   .home-hero-photo { min-height: 0; }
   .home-photo-frame { inset: 8px; }
   .home-identity-inner {
@@ -1368,13 +1339,30 @@ h1, h2, h3, p { margin-top: 0; }
   .home-community h2,
   .home-visit h2 { font-size: clamp(2.35rem, 10.5vw, 3.25rem); }
   .home-intro-copy { font-size: .82rem; }
-  .home-pathways { padding: 4.1rem 0 5.2rem; }
-  .home-pathways-heading {
+  .home-pathways { padding-bottom: 5.2rem; }
+  .home-pathways-stage {
+    min-height: 0;
     display: block;
-    margin-bottom: 1.6rem;
   }
+  .home-pathways-stage::after { display: none; }
+  .home-pathways-stage-image {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-position: center;
+  }
+  .home-pathways-stage-caption {
+    width: 100%;
+    min-height: 0;
+    padding: 2rem 6% 5.3rem;
+    display: block;
+    background: var(--navy);
+  }
+  .home-pathways-heading { display: block; }
   .home-pathways-heading h2 { margin-top: .9rem; }
-  .home-pathways-heading > p { margin-top: 1rem; font-size: .8rem; }
+  .home-pathways-inner { width: 88%; margin-top: -3rem; }
   .home-pathway-grid { grid-template-columns: 1fr; }
   .home-pathway-card { min-height: 255px; padding: 1.3rem; }
   .home-pathway-card h3 { font-size: 1.45rem; }
