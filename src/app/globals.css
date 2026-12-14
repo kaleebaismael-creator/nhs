@@ -2280,3 +2280,456 @@ h1, h2, h3, p { margin-top: 0; }
   .academics-program-image img { transition: none; }
   .academics-program-card:hover { transform: none; }
 }
+
+.page-hero-student-life {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  padding: 2rem max(6.2%, calc((100% - 1290px) / 2));
+  color: white;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(199, 164, 91, .16), transparent 36%),
+    var(--navy-deep);
+}
+.page-hero-student-life::after { display: none; }
+.page-hero-student-life .page-hero-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem 0;
+}
+.page-hero-student-life .breadcrumbs { margin-bottom: clamp(1.5rem, 4vw, 3rem); color: #c3ccce; }
+.page-hero-student-life .breadcrumbs a:hover { color: white; }
+.page-hero-student-life .eyebrow { color: #dec68f; }
+.page-hero-student-life h1 {
+  max-width: 700px;
+  color: white;
+  font-size: clamp(3rem, 5.5vw, 5.1rem);
+  animation: student-life-title-arrive 650ms ease-out both;
+}
+.page-hero-student-life .page-intro { max-width: 550px; color: #d3dddc; }
+.page-hero-student-life .page-hero-image {
+  aspect-ratio: 1.42 / 1;
+  border-radius: 2px 2px 2px 72px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .2);
+}
+.page-hero-student-life .page-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: student-life-image-arrive 800ms ease-out both;
+}
+@keyframes student-life-title-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes student-life-image-arrive {
+  from { opacity: .7; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+.student-life-content-wrap {
+  max-width: 1440px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(3.5rem, 7vw, 6.5rem) max(6.2%, calc((100% - 1290px) / 2)) 6rem;
+}
+.student-life-content-wrap .page-content { width: 100%; }
+.student-life-page-content { display: grid; gap: clamp(4rem, 8vw, 7.5rem); min-width: 0; }
+.student-life-kicker {
+  margin: 0 0 .8rem;
+  color: var(--green);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+.student-life-page-content h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: clamp(2.15rem, 4.2vw, 3.65rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.student-life-page-content p:not(.student-life-kicker) {
+  color: var(--slate);
+  font-size: .95rem;
+  line-height: 1.75;
+}
+.student-life-photo {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  background: var(--soft);
+}
+.student-life-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms cubic-bezier(.2,.7,.2,1);
+}
+.student-life-photo:hover img { transform: scale(1.025); }
+.student-life-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.student-life-day-photo {
+  aspect-ratio: 1.42 / 1;
+  border-radius: 2px 58px 2px 2px;
+}
+.student-life-day-photo figcaption,
+.student-life-speech-photo figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2rem 1rem .75rem;
+  color: white;
+  background: linear-gradient(transparent, rgba(10, 28, 51, .76));
+  font-size: .68rem;
+  letter-spacing: .02em;
+}
+.student-life-day-copy { max-width: 510px; }
+.student-life-day-copy > p:not(.student-life-kicker) { margin: 1.15rem 0 1.4rem; }
+.student-life-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.student-life-options li {
+  padding: .5rem .75rem;
+  border: 1px solid #d5d8d1;
+  color: var(--navy);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.student-life-options li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 .55rem .1rem 0;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.student-life-sports {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  color: white;
+  background: var(--navy);
+}
+.student-life-sports-photo {
+  aspect-ratio: 1.08 / 1;
+  border-radius: 2px 2px 66px 2px;
+}
+.student-life-sports-copy .student-life-kicker,
+.student-life-community .student-life-kicker,
+.student-life-closing .student-life-kicker { color: #dec68f; }
+.student-life-sports-copy h2,
+.student-life-community h2,
+.student-life-closing h2 { color: white; }
+.student-life-sports-copy > p:not(.student-life-kicker) {
+  margin: 1rem 0 1.5rem;
+  color: #d3dddc;
+  font-size: .86rem;
+}
+.student-life-sport-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.student-life-sport-list li {
+  position: relative;
+  min-width: 0;
+  min-height: 118px;
+  padding: .85rem .75rem;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.045);
+  transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+.student-life-sport-list li:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: rgba(255,255,255,.09);
+}
+.student-life-sport-list li > span:first-child { color: #d6ba72; font-size: .62rem; letter-spacing: .08em; }
+.student-life-sport-list h3 {
+  margin: 1.25rem 0 0;
+  color: white;
+  font-family: var(--serif);
+  font-size: clamp(.95rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.student-life-sport-arrow { position: absolute; right: .7rem; bottom: .55rem; color: #d6ba72; font-size: .8rem; }
+.student-life-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.student-life-values li { color: #d3dddc; font-size: .68rem; }
+.student-life-values li::before { content: "·"; margin-right: .4rem; color: #d6ba72; font-size: 1rem; }
+.student-life-innovation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.student-life-innovation-copy { max-width: 570px; }
+.student-life-innovation-copy > p:not(.student-life-kicker) { margin: 1rem 0 1.4rem; }
+.student-life-innovation-highlights {
+  display: grid;
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.student-life-innovation-highlights li {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--navy);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.student-life-innovation-highlights span { color: var(--green); font-size: .62rem; letter-spacing: .08em; }
+.student-life-innovation-images {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: start;
+  gap: .8rem;
+  padding-bottom: 2.8rem;
+}
+.student-life-innovation-photo { aspect-ratio: .88 / 1; }
+.student-life-innovation-photo-1 { margin-top: 2.7rem; }
+.student-life-innovation-photo-2 { aspect-ratio: .78 / 1; }
+.student-life-image-note {
+  position: absolute;
+  right: .2rem;
+  bottom: 0;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: .92rem;
+  font-style: italic;
+}
+.student-life-speech {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.student-life-speech-copy { max-width: 440px; }
+.student-life-speech-copy > p:not(.student-life-kicker) { margin: 1rem 0 0; }
+.student-life-speech-photo { aspect-ratio: 1.52 / 1; border-radius: 2px 2px 2px 58px; }
+.student-life-community {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(150px, .55fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  color: white;
+  background:
+    radial-gradient(ellipse at 10% 55%, rgba(23, 107, 77, .35), transparent 45%),
+    var(--navy-deep);
+}
+.student-life-community-index {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  color: #d6ba72;
+  font-size: .58rem;
+  font-weight: 750;
+  letter-spacing: .15em;
+}
+.student-life-community-mark {
+  display: grid;
+  width: clamp(100px, 16vw, 190px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(214,186,114,.62);
+  border-radius: 50%;
+  box-shadow: 0 0 0 16px rgba(214,186,114,.04), 0 0 0 34px rgba(214,186,114,.035);
+  color: #d6ba72;
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 9vw, 7.2rem);
+  font-weight: 400;
+}
+.student-life-community-copy { position: relative; z-index: 1; max-width: 680px; }
+.student-life-community h3 {
+  margin: 1.1rem 0 .6rem;
+  color: #e4d09e;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.student-life-community-copy > p:last-child {
+  max-width: 610px;
+  margin: 0;
+  color: #d3dddc;
+  font-size: .87rem;
+}
+.student-life-community-number {
+  position: absolute;
+  right: 1rem;
+  bottom: -3.1rem;
+  color: rgba(255,255,255,.045);
+  font-family: var(--serif);
+  font-size: 12rem;
+  line-height: 1;
+}
+.student-life-belonging {
+  position: relative;
+  max-width: 870px;
+  justify-self: center;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem);
+  text-align: center;
+}
+.student-life-belonging h2 { max-width: 750px; margin: auto; }
+.student-life-belonging > p:not(.student-life-kicker) {
+  max-width: 740px;
+  margin: 1.2rem auto 0;
+  color: var(--slate);
+}
+.student-life-belonging-rule {
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin: 1.7rem auto 0;
+  background: var(--gold);
+}
+.student-life-closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(2rem, 5vw, 4.2rem);
+  color: white;
+  background: var(--navy);
+}
+.student-life-closing > div { max-width: 660px; }
+.student-life-closing > div > p:last-child { margin: .85rem 0 0; color: #d3dddc; font-size: .88rem; }
+.student-life-admissions-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  min-height: 50px;
+  padding: .8rem 1rem;
+  border: 1px solid #d6ba72;
+  color: white;
+  font-size: .77rem;
+  font-weight: 700;
+  transition: color 180ms ease, background 180ms ease;
+}
+.student-life-admissions-link span { color: #d6ba72; }
+.student-life-admissions-link:hover { color: var(--navy-deep); background: #d6ba72; }
+.student-life-admissions-link:hover span { color: var(--navy-deep); }
+@media (max-width: 950px) {
+  .student-life-content-wrap { padding-right: 5%; padding-left: 5%; }
+  .student-life-sports { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.5rem; }
+  .student-life-sports { padding: 1.5rem; }
+  .student-life-sport-list li { min-height: 105px; padding: .7rem .55rem; }
+}
+@media (max-width: 760px) {
+  .page-hero-student-life {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.3rem;
+    padding: 1.5rem 7% 2.2rem;
+  }
+  .page-hero-student-life .page-hero-content { padding: .5rem 0 0; }
+  .page-hero-student-life .breadcrumbs { margin-bottom: 1.5rem; }
+  .page-hero-student-life .page-hero-image { max-height: 410px; aspect-ratio: 1.55 / 1; border-bottom-left-radius: 48px; }
+  .student-life-day,
+  .student-life-sports,
+  .student-life-innovation,
+  .student-life-speech { grid-template-columns: minmax(0, 1fr); }
+  .student-life-day-photo { order: 1; }
+  .student-life-sports-photo { aspect-ratio: 1.6 / 1; }
+  .student-life-innovation-images { width: min(100%, 580px); justify-self: center; }
+  .student-life-speech-photo { order: -1; }
+  .student-life-community { grid-template-columns: 130px minmax(0, 1fr); gap: 1.5rem; padding: 2rem; }
+  .student-life-community-mark { width: 105px; }
+}
+@media (max-width: 560px) {
+  .page-hero-student-life { padding-right: 6%; padding-left: 6%; }
+  .page-hero-student-life h1 { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .page-hero-student-life .page-hero-image { aspect-ratio: 1.25 / 1; }
+  .student-life-content-wrap { padding: 3rem 6% 4rem; }
+  .student-life-page-content { gap: 4rem; }
+  .student-life-sports { padding: 1.2rem; }
+  .student-life-sport-list { gap: .4rem; }
+  .student-life-sport-list li { min-height: 100px; padding: .6rem .45rem; }
+  .student-life-sport-list h3 { margin-top: 1rem; font-size: .93rem; }
+  .student-life-values { gap: .35rem .65rem; }
+  .student-life-innovation-images { gap: .55rem; }
+  .student-life-innovation-photo-1 { margin-top: 1.8rem; }
+  .student-life-community { grid-template-columns: 1fr; gap: 2rem; padding: 1.6rem; }
+  .student-life-community-index { justify-self: start; flex-direction: row; gap: .8rem; }
+  .student-life-community-mark { width: 64px; font-size: 2.7rem; }
+  .student-life-community-number { right: .5rem; bottom: -2rem; font-size: 8rem; }
+  .student-life-belonging { padding: 1rem 0; }
+  .student-life-closing { align-items: flex-start; flex-direction: column; padding: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-hero-student-life h1,
+  .page-hero-student-life .page-hero-image img { animation: none; }
+  .student-life-photo img,
+  .student-life-sport-list li,
+  .student-life-admissions-link { transition: none; }
+  .student-life-photo:hover img,
+  .student-life-sport-list li:hover { transform: none; }
+}
+.academics-student-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  background: var(--soft);
+}
+.academics-student-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.academics-student-photo figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 3.2rem clamp(1rem, 3vw, 2rem) 1rem;
+  color: white;
+  background: linear-gradient(transparent, rgba(10, 28, 51, .82));
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .015em;
+}

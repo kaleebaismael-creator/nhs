@@ -66,6 +66,97 @@ export const academicsContent = {
   },
 } as const;
 
+export const studentLifeContent = {
+  heroImage: {
+    src: "/student-life-hero.webp",
+    alt: "Two Nyamata High School students smiling together in their classroom.",
+    width: 1365,
+    height: 768,
+  },
+  dayBoarding: {
+    title: "Find Your Place at Nyamata.",
+    description:
+      "Nyamata High School offers both day-school and boarding-school options, providing students with different ways to experience school life.",
+    image: {
+      src: "/student-life-day-community.webp",
+      alt: "Nyamata High School students sitting together in their classroom.",
+      width: 1154,
+      height: 768,
+    },
+  },
+  sports: {
+    title: "Play. Compete. Grow Together.",
+    introduction:
+      "Football, basketball and volleyball bring teamwork, discipline, physical fitness, sportsmanship and healthy competition into student life.",
+    values: [
+      "Teamwork",
+      "Discipline",
+      "Physical fitness",
+      "Sportsmanship",
+      "Healthy competition",
+    ],
+    image: {
+      src: "/student-life-sports-activity.webp",
+      alt: "Students taking part in a sports activity on a school field.",
+      width: 1365,
+      height: 768,
+    },
+    activities: ["Football", "Basketball", "Volleyball"],
+  },
+  innovation: {
+    title: "From Ideas to Possibilities.",
+    description:
+      "Student life at Nyamata extends beyond traditional classroom learning. Through startup-building activities and makerspace experiences, students have opportunities to explore ideas, experiment, create and develop solutions.",
+    highlights: [
+      "Startup building",
+      "Makerspace activities",
+      "Creativity and innovation",
+    ],
+    images: [
+      {
+        src: "/nyamata-community.webp",
+        alt: "Students seated together in a classroom.",
+        width: 1365,
+        height: 768,
+      },
+      {
+        src: "/nyamata-admissions.webp",
+        alt: "Students participating during a classroom lesson.",
+        width: 1152,
+        height: 768,
+      },
+    ],
+  },
+  speech: {
+    title: "Find Your Voice. Shape Ideas.",
+    description:
+      "Through speech and debate, students develop confidence, public speaking, critical thinking, leadership and the ability to engage in constructive dialogue.",
+    image: {
+      src: "/student-life-speech.webp",
+      alt: "A speaker holding a microphone at a podium.",
+      width: 1365,
+      height: 768,
+    },
+  },
+  community: {
+    title: "Connected to Our Community.",
+    feature: "Bimonthly Car-Free Day in Nyamata Town.",
+    description:
+      "Our students participate in the bimonthly Car-Free Day in Nyamata town, connecting school life with community engagement, active living and public participation.",
+  },
+  belonging: {
+    title: "Every Faith. Every Student. Equal Respect.",
+    description:
+      "At Nyamata High School, we respect freedom of religion and recognize the right of every student to practise their faith and pray. We embrace students of different religious backgrounds and believe that mutual respect, understanding and coexistence are essential to a welcoming school community.",
+  },
+  closing: {
+    title: "Make Your School Experience Count.",
+    description:
+      "Discover a community where you can learn, participate, create, compete and grow.",
+    href: "/admissions",
+  },
+} as const;
+
 export const schoolPages: Record<string, SchoolPage> = {
   about: {
     title: "A school community with room to grow.",
@@ -125,30 +216,11 @@ export const schoolPages: Record<string, SchoolPage> = {
     ],
   },
   "student-life": {
-    title: "Learning continues beyond the classroom.",
+    title: "More Than a School. A Community.",
     eyebrow: "Student life",
     intro:
-      "Student life is where interests, friendships and responsibility can take shape. The school is gathering approved information about its activities and opportunities.",
-    notice:
-      "Activities shown on this page are areas for future school-approved information, not confirmation that a specific club or programme currently operates.",
-    sections: [
-      {
-        title: "Find your interests",
-        body:
-          "Explore the kinds of activities the school may choose to feature as verified information becomes available.",
-        items: [
-          "Clubs and student organizations",
-          "Sports and recreation",
-          "Science, technology and innovation",
-          "Arts, culture and community engagement",
-        ],
-      },
-      {
-        title: "Student leadership",
-        body:
-          "Details about student leadership opportunities and responsibilities will be added when confirmed by school administration.",
-      },
-    ],
+      "Discover a student experience built around learning, friendship, creativity, participation and personal growth.",
+    sections: [],
   },
   news: {
     title: "The latest from our community.",

@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AcademicsContent } from "@/components/academics-content";
-import { schoolPages } from "@/lib/content";
+import { StudentLifeContent } from "@/components/student-life-content";
+import { schoolPages, studentLifeContent } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,10 +24,11 @@ export default async function InformationPage({ params }: Props) {
   if (!page) notFound();
 
   const isListing = ["news", "events", "announcements", "gallery", "resources", "faq"].includes(slug);
+  const isStudentLife = slug === "student-life";
 
   return (
     <main id="main-content" className="inner-page">
-      <section className={`page-hero${slug === "academics" ? " page-hero-academics" : ""}`}>
+      <section className={`page-hero${slug === "academics" ? " page-hero-academics" : ""}${isStudentLife ? " page-hero-student-life" : ""}`}>
         <div className="page-hero-content">
           <div className="breadcrumbs">
             <Link href="/">Home</Link><span aria-hidden="true">/</span><span>{page.eyebrow}</span>
@@ -46,13 +48,24 @@ export default async function InformationPage({ params }: Props) {
               preload
             />
           </figure>
+        ) : isStudentLife ? (
+          <figure className="page-hero-image">
+            <Image
+              src={studentLifeContent.heroImage.src}
+              alt={studentLifeContent.heroImage.alt}
+              width={studentLifeContent.heroImage.width}
+              height={studentLifeContent.heroImage.height}
+              sizes="(max-width: 800px) 88vw, 48vw"
+              preload
+            />
+          </figure>
         ) : (
           <div className="page-hero-aside" aria-hidden="true">
             <span className="aside-big">N</span><span className="aside-small">NYAMATA<br />HIGH SCHOOL</span>
           </div>
         )}
       </section>
-      <div className={`page-content-wrap${slug === "academics" ? " academics-content-wrap" : ""}`}>
+      <div className={`page-content-wrap${slug === "academics" ? " academics-content-wrap" : ""}${isStudentLife ? " student-life-content-wrap" : ""}`}>
         <div className="page-content">
           {page.notice && (
             <div className="review-notice" role="note">
@@ -72,6 +85,8 @@ export default async function InformationPage({ params }: Props) {
             </div>
           ) : slug === "academics" ? (
             <AcademicsContent />
+          ) : isStudentLife ? (
+            <StudentLifeContent />
           ) : (
             page.sections.map((section, index) => (
               <section className="content-section" key={section.title}>
@@ -89,7 +104,7 @@ export default async function InformationPage({ params }: Props) {
             ))
           )}
         </div>
-        {slug !== "academics" && (
+        {slug !== "academics" && !isStudentLife && (
           <aside className="page-aside">
             <span className="aside-label">EXPLORE MORE</span>
             <Link href="/academics">Academics <span aria-hidden="true">↗</span></Link>

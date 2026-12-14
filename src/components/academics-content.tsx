@@ -69,6 +69,17 @@ export function AcademicsContent() {
         <h2 id="academics-international-title">{academicsContent.international.headline}</h2>
         <p>{academicsContent.international.description}</p>
       </section>
+
+      <figure className="academics-student-photo">
+        <Image
+          src="/academics-students-certificates.png"
+          alt="Two Nyamata High School students holding their certificates."
+          width={1365}
+          height={768}
+          sizes="(max-width: 700px) 88vw, 78vw"
+        />
+        <figcaption>Nyamata High School students displaying their certificates.</figcaption>
+      </figure>
     </div>
   );
 }
