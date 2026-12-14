@@ -66,11 +66,199 @@ export const academicsContent = {
   },
 } as const;
 
+export const ourSchoolContent = {
+  heroImage: {
+    src: "/nyamata-students.webp",
+    alt: "Nyamata High School students standing together outdoors.",
+    width: 1365,
+    height: 768,
+  },
+  introduction: {
+    title: "More than a school. A community with purpose.",
+    body:
+      "Nyamata High School is a learning community in Nyamata, Bugesera District, Rwanda, committed to academic development, personal growth, discipline and preparing students for the future. Education grows through the shared work of learning, reflecting, contributing and preparing for what comes next.",
+    image: {
+      src: "/nyamata-community.webp",
+      alt: "Students spending time together in a classroom.",
+      width: 1365,
+      height: 768,
+    },
+  },
+  story: {
+    title: "Rooted in Nyamata. Looking ahead.",
+    body:
+      "The school's story is shaped by the learners and educators who make up its community today. Verified founding details and milestones will be added when confirmed for publication.",
+  },
+  identity: [
+    {
+      label: "Our vision",
+      title: "Knowledgeable. Responsible. Ready to contribute.",
+      body:
+        "We aspire to develop knowledgeable, responsible and capable individuals prepared to contribute meaningfully to society.",
+      variant: "vision",
+    },
+    {
+      label: "Our mission",
+      title: "Quality education with purpose.",
+      body:
+        "We are committed to quality education, character development and meaningful learning that supports each student's growth.",
+      variant: "mission",
+    },
+    {
+      label: "Our motto",
+      title: "Character & Knowledge",
+      body:
+        "Two foundations for a life of purpose and possibility.",
+      variant: "motto",
+    },
+  ],
+  philosophy: {
+    title: "Education should shape more than examination results.",
+    body:
+      "Learning matters beyond what can be measured in an examination. We value academic learning alongside discipline, creativity, practical thinking, responsibility and personal development.",
+    image: {
+      src: "/nyamata-growth.webp",
+      alt: "Students and an educator gathered on a school field for a group activity.",
+      width: 1365,
+      height: 768,
+    },
+  },
+  leadership: {
+    title: "Leadership begins with example.",
+    body:
+      "Guidance, listening and taking responsibility all help a school community grow. We will share details about Nyamata High School's leaders and governance when verified information is available.",
+    image: {
+      src: "/nyamata-about.webp",
+      alt: "An adult speaker addressing students from a podium.",
+      width: 1152,
+      height: 768,
+    },
+  },
+  experiences: [
+    {
+      number: "01",
+      title: "Academic life",
+      description:
+        "A foundation of learning, curiosity and knowledge for what comes next.",
+      image: {
+        src: "/nyamata-pathways-students.webp",
+        alt: "Three students studying together at a table.",
+        width: 1154,
+        height: 768,
+      },
+      href: "/academics",
+      linkText: "Explore academics",
+      variant: "academic",
+    },
+    {
+      number: "02",
+      title: "Sports & physical education",
+      description:
+        "Movement, teamwork and healthy competition are part of the wider student experience.",
+      image: {
+        src: "/student-life-sports-activity.webp",
+        alt: "Students taking part in a sports activity on a school field.",
+        width: 1365,
+        height: 768,
+      },
+      href: "/student-life",
+      linkText: "Explore student life",
+      variant: "sports",
+    },
+    {
+      number: "03",
+      title: "Speech & debate",
+      description:
+        "Find confidence, express ideas and take part in constructive dialogue.",
+      image: {
+        src: "/student-life-speech.webp",
+        alt: "A student speaker holding a microphone at a podium.",
+        width: 1365,
+        height: 768,
+      },
+      href: "/student-life",
+      linkText: "Explore student life",
+      variant: "speech",
+    },
+    {
+      number: "04",
+      title: "Student leadership",
+      description:
+        "Practice responsibility, thoughtful participation and leading by example.",
+      image: {
+        src: "/academics-students-certificates.png",
+        alt: "Two students holding certificates at school.",
+        width: 1365,
+        height: 768,
+      },
+      href: "/student-life",
+      linkText: "Explore student life",
+      variant: "leadership",
+    },
+    {
+      number: "05",
+      title: "Creativity & innovation",
+      description:
+        "Explore practical ideas through a student irrigation project.",
+      image: {
+        src: "/nyamata-irrigation-project.webp",
+        alt: "A small irrigation prototype with electronic components, tubing and potted plants.",
+        width: 1066,
+        height: 800,
+      },
+      href: "/student-life",
+      linkText: "Explore student life",
+      variant: "innovation",
+    },
+    {
+      number: "06",
+      title: "Community engagement",
+      description:
+        "Learning is connected to participation and life in the wider community.",
+      image: {
+        src: "/nyamata-students.webp",
+        alt: "Nyamata High School students standing together outdoors.",
+        width: 1365,
+        height: 768,
+      },
+      href: "/student-life",
+      linkText: "Explore student life",
+      variant: "community",
+    },
+  ],
+  values: [
+    "Character",
+    "Knowledge",
+    "Discipline",
+    "Responsibility",
+    "Excellence",
+    "Community",
+  ],
+  future: {
+    title: "Preparing today's learners for tomorrow's possibilities.",
+    body:
+      "The future asks us to keep learning. We want students to leave school with knowledge, practical skills and confidence to make thoughtful choices and contribute meaningfully to society.",
+    image: {
+      src: "/nyamata-admissions.webp",
+      alt: "Students participating in a classroom lesson.",
+      width: 1152,
+      height: 768,
+    },
+  },
+  closing: {
+    title: "Character builds the person. Knowledge opens the possibilities.",
+    links: [
+      { href: "/student-life", label: "Explore Student Life" },
+      { href: "/contact", label: "Contact the School" },
+    ],
+  },
+} as const;
+
 export const studentLifeContent = {
   heroImage: {
-    src: "/student-life-hero.webp",
-    alt: "Two Nyamata High School students smiling together in their classroom.",
-    width: 1365,
+    src: "/student-life-hero-basketball.webp",
+    alt: "Students playing basketball on an outdoor court.",
+    width: 1152,
     height: 768,
   },
   dayBoarding: {
@@ -159,29 +347,11 @@ export const studentLifeContent = {
 
 export const schoolPages: Record<string, SchoolPage> = {
   about: {
-    title: "A school community with room to grow.",
+    title: "A place to learn. A foundation to lead.",
     eyebrow: "About Nyamata High School",
     intro:
-      "Nyamata High School is a secondary school in Nyamata, Bugesera District, Rwanda. This is the beginning of a clearer introduction to the school, its people and its purpose.",
-    notice:
-      "School leadership is reviewing this draft. Official history, mission, vision and values will be published after approval.",
-    sections: [
-      {
-        title: "A learning community",
-        body:
-          "A school is shaped by the curiosity of its learners, the care of its educators and the support of its wider community. We are preparing a fuller account of Nyamata High School’s approach to learning and student development.",
-      },
-      {
-        title: "Our story",
-        body:
-          "The school’s founding story and milestones have not yet been confirmed for publication.",
-      },
-      {
-        title: "Leadership & governance",
-        body:
-          "Leadership profiles and governance information will be added when the school has approved the details for public use.",
-      },
-    ],
+      "At Nyamata High School, education goes beyond the classroom. We are building a community where character is shaped, knowledge is pursued and future leaders are prepared.",
+    sections: [],
   },
   academics: {
     title: "Learning, with purpose.",

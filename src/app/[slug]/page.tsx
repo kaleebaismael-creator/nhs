@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AcademicsContent } from "@/components/academics-content";
+import { OurSchoolContent } from "@/components/our-school-content";
 import { StudentLifeContent } from "@/components/student-life-content";
-import { schoolPages, studentLifeContent } from "@/lib/content";
+import { ourSchoolContent, schoolPages, studentLifeContent } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,11 +25,12 @@ export default async function InformationPage({ params }: Props) {
   if (!page) notFound();
 
   const isListing = ["news", "events", "announcements", "gallery", "resources", "faq"].includes(slug);
+  const isOurSchool = slug === "about";
   const isStudentLife = slug === "student-life";
 
   return (
     <main id="main-content" className="inner-page">
-      <section className={`page-hero${slug === "academics" ? " page-hero-academics" : ""}${isStudentLife ? " page-hero-student-life" : ""}`}>
+      <section className={`page-hero${slug === "academics" ? " page-hero-academics" : ""}${isOurSchool ? " page-hero-our-school" : ""}${isStudentLife ? " page-hero-student-life" : ""}`}>
         <div className="page-hero-content">
           <div className="breadcrumbs">
             <Link href="/">Home</Link><span aria-hidden="true">/</span><span>{page.eyebrow}</span>
@@ -45,6 +47,16 @@ export default async function InformationPage({ params }: Props) {
               width={1365}
               height={768}
               sizes="(max-width: 800px) 88vw, 48vw"
+              preload
+            />
+          </figure>
+        ) : isOurSchool ? (
+          <figure className="our-school-hero-image">
+            <Image
+              src={ourSchoolContent.heroImage.src}
+              alt={ourSchoolContent.heroImage.alt}
+              sizes="100vw"
+              fill
               preload
             />
           </figure>
@@ -65,7 +77,7 @@ export default async function InformationPage({ params }: Props) {
           </div>
         )}
       </section>
-      <div className={`page-content-wrap${slug === "academics" ? " academics-content-wrap" : ""}${isStudentLife ? " student-life-content-wrap" : ""}`}>
+      <div className={`page-content-wrap${slug === "academics" ? " academics-content-wrap" : ""}${isOurSchool ? " our-school-content-wrap" : ""}${isStudentLife ? " student-life-content-wrap" : ""}`}>
         <div className="page-content">
           {page.notice && (
             <div className="review-notice" role="note">
@@ -85,6 +97,8 @@ export default async function InformationPage({ params }: Props) {
             </div>
           ) : slug === "academics" ? (
             <AcademicsContent />
+          ) : isOurSchool ? (
+            <OurSchoolContent />
           ) : isStudentLife ? (
             <StudentLifeContent />
           ) : (
@@ -104,7 +118,7 @@ export default async function InformationPage({ params }: Props) {
             ))
           )}
         </div>
-        {slug !== "academics" && !isStudentLife && (
+        {slug !== "academics" && !isOurSchool && !isStudentLife && (
           <aside className="page-aside">
             <span className="aside-label">EXPLORE MORE</span>
             <Link href="/academics">Academics <span aria-hidden="true">↗</span></Link>
