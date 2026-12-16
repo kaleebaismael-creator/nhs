@@ -61,7 +61,7 @@ export function OurSchoolContent() {
             height={ourSchoolContent.philosophy.image.height}
             sizes="(max-width: 760px) 100vw, 52vw"
           />
-          <figcaption>Learning and participation beyond the classroom.</figcaption>
+          <figcaption>Students share a joyful moment beside the classroom windows.</figcaption>
         </figure>
       </section>
 
@@ -145,7 +145,7 @@ export function OurSchoolContent() {
             height={ourSchoolContent.future.image.height}
             sizes="(max-width: 760px) 100vw, 52vw"
           />
-          <figcaption>Students taking part in a classroom lesson.</figcaption>
+          <figcaption>Reviewing ideas and information together.</figcaption>
         </figure>
         <div className="our-school-future-copy">
           <p className="our-school-kicker"><span>07</span> Looking ahead</p>

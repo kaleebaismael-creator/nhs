@@ -68,8 +68,8 @@ export const academicsContent = {
 
 export const ourSchoolContent = {
   heroImage: {
-    src: "/nyamata-students.webp",
-    alt: "Nyamata High School students standing together outdoors.",
+    src: "/nyamata-friends-uniforms.webp",
+    alt: "A group of students in blue uniforms standing together on the school grounds.",
     width: 1365,
     height: 768,
   },
@@ -78,8 +78,8 @@ export const ourSchoolContent = {
     body:
       "Nyamata High School is a learning community in Nyamata, Bugesera District, Rwanda, committed to academic development, personal growth, discipline and preparing students for the future. Education grows through the shared work of learning, reflecting, contributing and preparing for what comes next.",
     image: {
-      src: "/nyamata-community.webp",
-      alt: "Students spending time together in a classroom.",
+      src: "/nyamata-friends-outdoors.webp",
+      alt: "Four students smiling together outside a school building.",
       width: 1365,
       height: 768,
     },
@@ -117,9 +117,9 @@ export const ourSchoolContent = {
     body:
       "Learning matters beyond what can be measured in an examination. We value academic learning alongside discipline, creativity, practical thinking, responsibility and personal development.",
     image: {
-      src: "/nyamata-growth.webp",
-      alt: "Students and an educator gathered on a school field for a group activity.",
-      width: 1365,
+      src: "/nyamata-classroom-smile.webp",
+      alt: "Students sharing a joyful moment in a classroom with blue-framed windows.",
+      width: 1152,
       height: 768,
     },
   },
@@ -128,9 +128,9 @@ export const ourSchoolContent = {
     body:
       "Guidance, listening and taking responsibility all help a school community grow. We will share details about Nyamata High School's leaders and governance when verified information is available.",
     image: {
-      src: "/nyamata-about.webp",
-      alt: "An adult speaker addressing students from a podium.",
-      width: 1152,
+      src: "/nyamata-schoolyard-friends.webp",
+      alt: "Two students in school uniforms standing together outdoors.",
+      width: 1154,
       height: 768,
     },
   },
@@ -141,8 +141,8 @@ export const ourSchoolContent = {
       description:
         "A foundation of learning, curiosity and knowledge for what comes next.",
       image: {
-        src: "/nyamata-pathways-students.webp",
-        alt: "Three students studying together at a table.",
+        src: "/nyamata-academic-life.webp",
+        alt: "Two students seated together at a table during a school presentation.",
         width: 1154,
         height: 768,
       },
@@ -156,9 +156,9 @@ export const ourSchoolContent = {
       description:
         "Movement, teamwork and healthy competition are part of the wider student experience.",
       image: {
-        src: "/student-life-sports-activity.webp",
-        alt: "Students taking part in a sports activity on a school field.",
-        width: 1365,
+        src: "/nyamata-basketball-practice.webp",
+        alt: "Two students playing basketball on an outdoor court.",
+        width: 1152,
         height: 768,
       },
       href: "/student-life",
@@ -171,10 +171,10 @@ export const ourSchoolContent = {
       description:
         "Find confidence, express ideas and take part in constructive dialogue.",
       image: {
-        src: "/student-life-speech.webp",
-        alt: "A student speaker holding a microphone at a podium.",
-        width: 1365,
-        height: 768,
+        src: "/nyamata-debate-speaker.webp",
+        alt: "A student speaks into a microphone during a school gathering.",
+        width: 512,
+        height: 512,
       },
       href: "/student-life",
       linkText: "Explore student life",
@@ -239,9 +239,9 @@ export const ourSchoolContent = {
     body:
       "The future asks us to keep learning. We want students to leave school with knowledge, practical skills and confidence to make thoughtful choices and contribute meaningfully to society.",
     image: {
-      src: "/nyamata-admissions.webp",
-      alt: "Students participating in a classroom lesson.",
-      width: 1152,
+      src: "/nyamata-future-learning.webp",
+      alt: "Two people review papers together at a table.",
+      width: 1154,
       height: 768,
     },
   },

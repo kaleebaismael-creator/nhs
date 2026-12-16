@@ -125,12 +125,12 @@ export function GalleryContent({
         <button
           className="gallery-hero-photo"
           type="button"
-          onClick={(event) => openPhotoById("student-community", event.currentTarget)}
-          aria-label="View photograph: Nyamata High School students standing together outdoors"
+          onClick={(event) => openPhotoById("gallery-hero-friends", event.currentTarget)}
+          aria-label="View photograph: Two students together at school"
         >
           <Image
-            src="/nyamata-students.webp"
-            alt="Nyamata High School students standing together outdoors."
+            src="/nyamata-gallery-hero.webp"
+            alt="Two students standing together beside a school notice board."
             width={1365}
             height={768}
             sizes="(max-width: 760px) 100vw, 55vw"
