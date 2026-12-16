@@ -5,9 +5,17 @@ import { notFound } from "next/navigation";
 import { AcademicsContent } from "@/components/academics-content";
 import { OurSchoolContent } from "@/components/our-school-content";
 import { StudentLifeContent } from "@/components/student-life-content";
+import { PublicListingContent } from "@/components/public-listing-content";
 import { ourSchoolContent, schoolPages, studentLifeContent } from "@/lib/content";
+import {
+  getSanityAcademicPrograms,
+  getSanityPage,
+  getSanityPublicListing,
+} from "@/lib/sanity-content";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const instant = false;
 
 export function generateStaticParams() {
   return Object.keys(schoolPages).map((slug) => ({ slug }));
@@ -15,14 +23,37 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const page = schoolPages[slug];
-  return page ? { title: page.eyebrow, description: page.intro } : {};
+  const [page, cmsPage] = await Promise.all([
+    Promise.resolve(schoolPages[slug]),
+    getSanityPage(slug),
+  ]);
+  if (!page && !cmsPage) return {};
+
+  return {
+    title: cmsPage?.seo?.title ?? cmsPage?.eyebrow ?? page?.eyebrow,
+    description: cmsPage?.seo?.description ?? cmsPage?.intro ?? page?.intro,
+  };
 }
 
 export default async function InformationPage({ params }: Props) {
   const { slug } = await params;
-  const page = schoolPages[slug];
-  if (!page) notFound();
+  const [localPage, cmsPage] = await Promise.all([
+    Promise.resolve(schoolPages[slug]),
+    getSanityPage(slug),
+  ]);
+  if (!localPage && !cmsPage) notFound();
+  const listingContent = isCmsListingSlug(slug)
+    ? await getSanityPublicListing(slug)
+    : null;
+  const academicPrograms =
+    slug === "academics" ? await getSanityAcademicPrograms() : null;
+  const page = {
+    title: cmsPage?.title ?? localPage?.title ?? "",
+    eyebrow: cmsPage?.eyebrow ?? localPage?.eyebrow ?? "",
+    intro: cmsPage?.intro ?? localPage?.intro ?? "",
+    notice: cmsPage?.notice ?? localPage?.notice,
+    sections: cmsPage?.sections ?? localPage?.sections ?? [],
+  };
 
   const isListing = ["news", "events", "announcements", "gallery", "resources", "faq"].includes(slug);
   const isOurSchool = slug === "about";
@@ -42,10 +73,10 @@ export default async function InformationPage({ params }: Props) {
         {slug === "academics" ? (
           <figure className="page-hero-image">
             <Image
-              src="/academics-hero.png"
-              alt="A Nyamata High School student receives a certificate during a school gathering."
-              width={1365}
-              height={768}
+              src={cmsPage?.heroImage?.src ?? "/academics-hero.png"}
+              alt={cmsPage?.heroImage?.alt ?? "A Nyamata High School student receives a certificate during a school gathering."}
+              width={cmsPage?.heroImage?.width ?? 1365}
+              height={cmsPage?.heroImage?.height ?? 768}
               sizes="(max-width: 800px) 88vw, 48vw"
               preload
             />
@@ -53,8 +84,8 @@ export default async function InformationPage({ params }: Props) {
         ) : isOurSchool ? (
           <figure className="our-school-hero-image">
             <Image
-              src={ourSchoolContent.heroImage.src}
-              alt={ourSchoolContent.heroImage.alt}
+              src={cmsPage?.heroImage?.src ?? ourSchoolContent.heroImage.src}
+              alt={cmsPage?.heroImage?.alt ?? ourSchoolContent.heroImage.alt}
               sizes="100vw"
               fill
               preload
@@ -63,10 +94,21 @@ export default async function InformationPage({ params }: Props) {
         ) : isStudentLife ? (
           <figure className="page-hero-image">
             <Image
-              src={studentLifeContent.heroImage.src}
-              alt={studentLifeContent.heroImage.alt}
-              width={studentLifeContent.heroImage.width}
-              height={studentLifeContent.heroImage.height}
+              src={cmsPage?.heroImage?.src ?? studentLifeContent.heroImage.src}
+              alt={cmsPage?.heroImage?.alt ?? studentLifeContent.heroImage.alt}
+              width={cmsPage?.heroImage?.width ?? studentLifeContent.heroImage.width}
+              height={cmsPage?.heroImage?.height ?? studentLifeContent.heroImage.height}
+              sizes="(max-width: 800px) 88vw, 48vw"
+              preload
+            />
+          </figure>
+        ) : cmsPage?.heroImage ? (
+          <figure className="page-hero-image">
+            <Image
+              src={cmsPage.heroImage.src}
+              alt={cmsPage.heroImage.alt}
+              width={cmsPage.heroImage.width}
+              height={cmsPage.heroImage.height}
               sizes="(max-width: 800px) 88vw, 48vw"
               preload
             />
@@ -86,36 +128,43 @@ export default async function InformationPage({ params }: Props) {
             </div>
           )}
           {isListing ? (
-            <div className="empty-state">
-              <span className="empty-symbol" aria-hidden="true">✳</span>
-              <p className="eyebrow">{slug === "events" ? "DATES TO COME" : "IN THE MAKING"}</p>
-              <h2>{emptyTitle(slug)}</h2>
-              <p>{emptyDescription(slug)}</p>
-              <Link className="text-link" href={slug === "news" ? "/announcements" : "/contact"}>
-                {slug === "news" ? "View school notices" : "Contact the school"} <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
+            listingContent ? (
+              <PublicListingContent
+                listing={listingContent}
+                emptyEyebrow={slug === "events" ? "DATES TO COME" : "IN THE MAKING"}
+                emptyTitle={emptyTitle(slug)}
+                emptyDescription={emptyDescription(slug)}
+                emptyActionHref={slug === "news" ? "/announcements" : "/contact"}
+                emptyActionLabel={slug === "news" ? "View school notices" : "Contact the school"}
+              />
+            ) : (
+              <div className="empty-state">
+                <span className="empty-symbol" aria-hidden="true">✳</span>
+                <p className="eyebrow">{slug === "events" ? "DATES TO COME" : "IN THE MAKING"}</p>
+                <h2>{emptyTitle(slug)}</h2>
+                <p>{emptyDescription(slug)}</p>
+                <Link className="text-link" href={slug === "news" ? "/announcements" : "/contact"}>
+                  {slug === "news" ? "View school notices" : "Contact the school"} <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            )
           ) : slug === "academics" ? (
-            <AcademicsContent />
+            <>
+              <AcademicsContent programs={academicPrograms ?? undefined} />
+              <PageSections sections={cmsPage?.sections ?? []} />
+            </>
           ) : isOurSchool ? (
-            <OurSchoolContent />
+            <>
+              <OurSchoolContent />
+              <PageSections sections={cmsPage?.sections ?? []} />
+            </>
           ) : isStudentLife ? (
-            <StudentLifeContent />
+            <>
+              <StudentLifeContent />
+              <PageSections sections={cmsPage?.sections ?? []} />
+            </>
           ) : (
-            page.sections.map((section, index) => (
-              <section className="content-section" key={section.title}>
-                <span className="content-section-index">0{index + 1}</span>
-                <div>
-                  <h2>{section.title}</h2>
-                  <p>{section.body}</p>
-                  {section.items && (
-                    <ul className="content-list">
-                      {section.items.map((item) => <li key={item}>{item}</li>)}
-                    </ul>
-                  )}
-                </div>
-              </section>
-            ))
+            <PageSections sections={page.sections} />
           )}
         </div>
         {slug !== "academics" && !isOurSchool && !isStudentLife && (
@@ -129,6 +178,33 @@ export default async function InformationPage({ params }: Props) {
       </div>
     </main>
   );
+}
+
+function isCmsListingSlug(
+  slug: string,
+): slug is "events" | "announcements" | "resources" | "faq" {
+  return ["events", "announcements", "resources", "faq"].includes(slug);
+}
+
+function PageSections({
+  sections,
+}: {
+  sections: { title: string; body?: string; items?: string[] }[];
+}) {
+  return sections.map((section, index) => (
+    <section className="content-section" key={section.title}>
+      <span className="content-section-index">0{index + 1}</span>
+      <div>
+        <h2>{section.title}</h2>
+        {section.body && <p>{section.body}</p>}
+        {section.items && (
+          <ul className="content-list">
+            {section.items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+  ));
 }
 
 function emptyTitle(slug: string) {

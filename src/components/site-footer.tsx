@@ -1,17 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CopyrightYear } from "@/components/copyright-year";
+import type { SanitySiteSettings } from "@/lib/sanity-content";
 
 const footerLinks = [
   { label: "About the school", href: "/about" },
+  { label: "Our team", href: "/staff" },
   { label: "Academics", href: "/academics" },
   { label: "Admissions", href: "/admissions" },
   { label: "News & events", href: "/news" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ settings }: { settings?: SanitySiteSettings | null }) {
+  const schoolName = settings?.schoolName || "Nyamata High School";
+  const [brandPrimary, ...brandSecondary] = schoolName.split(" ");
+  const location = settings?.contact?.physicalAddress || "V36J+FRP, Nyamata, Rwanda";
+  const directionsUrl =
+    settings?.contact?.mapDirectionsUrl ||
+    "https://www.google.com/maps/place/Nyamata+High+School/@-2.138796,30.0820778,17z";
+  const mapUrl =
+    settings?.contact?.mapEmbedUrl ||
+    "https://www.google.com/maps?output=embed&q=Nyamata%20High%20School%2C%20V36J%2BFRP%2C%20Nyamata%2C%20Rwanda";
+
   return (
     <footer className="site-footer">
       <div className="footer-main">
@@ -19,24 +32,22 @@ export function SiteFooter() {
           <Link className="brand brand-footer" href="/">
             <Image
               className="brand-logo"
-              src="/nyamata-crest.webp"
+              src={settings?.crestUrl || "/nyamata-crest.webp"}
               alt=""
               width={52}
               height={52}
             />
             <span className="brand-name">
-              <strong>Nyamata</strong>
-              <span>High School</span>
+              <strong>{brandPrimary}</strong>
+              <span>{brandSecondary.join(" ")}</span>
             </span>
           </Link>
           <p className="footer-tagline">
-            Character for life.
-            <br />
-            <em>Knowledge for what&apos;s next.</em>
+            {settings?.motto || "CHARACTER AND KNOWLEDGE"}
           </p>
           <p className="footer-location-line">
             <span aria-hidden="true" />
-            Nyamata · Bugesera · Rwanda
+            {location}
           </p>
         </div>
         <div className="footer-nav-wrap">
@@ -68,9 +79,9 @@ export function SiteFooter() {
         <div className="footer-map-info">
           <h2 id="footer-map-title">Find us</h2>
           <p>Nyamata High School</p>
-          <address>V36J+FRP, Nyamata, Rwanda</address>
+          <address>{location}</address>
           <a
-            href="https://www.google.com/maps/place/Nyamata+High+School/@-2.138796,30.0820778,17z"
+            href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -80,7 +91,7 @@ export function SiteFooter() {
         <div className="footer-map-frame">
           <iframe
             title="Map showing Nyamata High School in Nyamata, Rwanda"
-            src="https://www.google.com/maps?output=embed&q=Nyamata%20High%20School%2C%20V36J%2BFRP%2C%20Nyamata%2C%20Rwanda"
+            src={mapUrl}
             loading="lazy"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
@@ -88,7 +99,7 @@ export function SiteFooter() {
         </div>
       </section>
       <div className="footer-bottom">
-        <span>© <CopyrightYear /> Nyamata High School</span>
+        <span>© <CopyrightYear /> {schoolName}</span>
         <nav aria-label="Legal information">
           <Link href="/privacy">Privacy</Link>
           <Link href="/accessibility">Accessibility</Link>

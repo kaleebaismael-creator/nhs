@@ -361,12 +361,12 @@ export const schoolPages: Record<string, SchoolPage> = {
     sections: [],
   },
   admissions: {
-    title: "Your next step starts with a conversation.",
+    title: "A place to grow. A future to shape.",
     eyebrow: "Admissions information",
     intro:
-      "We want every family to have clear, current information before making an application. Official admissions guidance is being prepared with the school.",
+      "Begin your journey at Nyamata High School. Discover an environment where character and knowledge prepare students for tomorrow.",
     notice:
-      "Application dates, eligibility, required documents, fees and payment procedures have not been confirmed. Please do not rely on unofficial information.",
+      "Online applications and the applicant portal are not available through this website yet. Eligibility, application dates, fees and payment instructions have not been confirmed.",
     sections: [
       {
         title: "Application guidance",
@@ -393,10 +393,10 @@ export const schoolPages: Record<string, SchoolPage> = {
     sections: [],
   },
   news: {
-    title: "The latest from our community.",
+    title: "News, stories & moments that matter.",
     eyebrow: "News & stories",
     intro:
-      "A home for school-approved news, stories and updates. Only reviewed and published information belongs here.",
+      "Explore school features, student experiences, academic life and community stories from Nyamata High School.",
     sections: [],
   },
   events: {
@@ -414,12 +414,10 @@ export const schoolPages: Record<string, SchoolPage> = {
     sections: [],
   },
   gallery: {
-    title: "A window into school life.",
+    title: "Every moment tells a story.",
     eyebrow: "Gallery",
     intro:
-      "Approved photographs will be shared here once the school’s media review and consent process is in place.",
-    notice:
-      "No student or campus photographs are displayed until the school approves the images and confirms appropriate permissions.",
+      "From the classroom to the playing field, explore the people, experiences and moments that make Nyamata High School what it is.",
     sections: [],
   },
   resources: {
@@ -439,37 +437,32 @@ export const schoolPages: Record<string, SchoolPage> = {
     sections: [],
   },
   contact: {
-    title: "We’re here to help.",
+    title: "We’re here to connect.",
     eyebrow: "Contact",
     intro:
-      "For accurate contact details, please check with the school directly. The public email address and telephone number previously listed online have not yet been confirmed for this website.",
+      "Have a question, need information or want to visit our school? We’d be glad to hear from you.",
     notice:
-      "Online contact submissions are not enabled. We will not claim a message has been delivered until a secure submission service is configured.",
+      "The enquiry form stays paused until a secure delivery service is configured. Official phone, email, social and visitor details are shown only after verification.",
     sections: [
       {
-        title: "Location",
+        title: "School location",
         body:
-          "Nyamata, Bugesera District, Eastern Province, Rwanda. A verified street address and directions will be added when confirmed by school administration.",
-      },
-      {
-        title: "Social media",
-        body:
-          "Official social links will be listed here after the school verifies the accounts.",
+          "The existing school map listing identifies Nyamata High School at V36J+FRP, Nyamata, Rwanda. A verified street or mailing address has not been published.",
       },
     ],
   },
   staff: {
-    title: "Meet the people behind the learning.",
-    eyebrow: "Staff & leadership",
+    title: "The people behind our purpose.",
+    eyebrow: "Our team",
     intro:
-      "A directory of the people who make up Nyamata High School will be published when leadership has approved the profiles and photographs for sharing.",
+      "Meet the leaders, educators and student representatives who shape life and learning at Nyamata High School.",
     notice:
-      "No staff names, biographies, photographs or personal contact details are published until authorized by the school.",
+      "Staff and student leadership names, biographies and individual portraits will appear only after the school approves them for publication.",
     sections: [
       {
-        title: "Directory in progress",
+        title: "Profiles in preparation",
         body:
-          "The school is preparing an approved directory. Professional details and contact information will only be included with appropriate authorization.",
+          "The school has not yet published approved names, biographies or portraits for this directory. No personal details have been invented.",
       },
     ],
   },

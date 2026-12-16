@@ -1,7 +1,14 @@
 import Image from "next/image";
 import { academicsContent } from "@/lib/content";
+import type { SanityAcademicProgram } from "@/lib/sanity-content";
 
-export function AcademicsContent() {
+export function AcademicsContent({
+  programs,
+}: {
+  programs?: SanityAcademicProgram[];
+}) {
+  const combinations = programs?.length ? programs : academicsContent.combinations;
+
   return (
     <div className="academics-page-content">
       <section className="academics-curriculum" aria-labelledby="academics-curriculum-title">
@@ -32,12 +39,12 @@ export function AcademicsContent() {
         </header>
 
         <div className="academics-program-grid">
-          {academicsContent.combinations.map((combination) => (
+          {combinations.map((combination) => (
             <article
               className={`academics-program-card academics-program-card-${combination.variant}`}
               key={combination.number}
             >
-              {"image" in combination && (
+              {combination.image && (
                 <figure className="academics-program-image">
                   <Image
                     src={combination.image.src}

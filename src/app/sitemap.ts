@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { schoolPages } from "@/lib/content";
+import { newsStories } from "@/lib/news";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nyamatahs.example";
@@ -14,6 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/${slug}`,
       changeFrequency: "monthly" as const,
       priority: slug === "about" || slug === "academics" ? 0.8 : 0.6,
+    })),
+    ...newsStories.map((story) => ({
+      url: `${baseUrl}/news/${story.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
   ];
 }

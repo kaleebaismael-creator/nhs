@@ -4,9 +4,23 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/lib/navigation";
 
-export function MobileNavigation() {
+export function MobileNavigation({
+  items = navigation,
+}: {
+  items?: { label: string; href: string }[];
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const menuItems = [...items];
+  for (const item of [
+    { label: "Events", href: "/events" },
+    { label: "Contact", href: "/contact" },
+    { label: "Admissions information", href: "/admissions" },
+  ]) {
+    if (!menuItems.some((existing) => existing.href === item.href)) {
+      menuItems.push(item);
+    }
+  }
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -44,20 +58,16 @@ export function MobileNavigation() {
         aria-hidden={!menuOpen}
         inert={!menuOpen}
       >
-        {navigation.map((item) => (
-          <Link href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>
+        {menuItems.map((item) => (
+          <Link
+            className={item.href === "/admissions" ? "mobile-admissions" : undefined}
+            href={item.href}
+            key={item.href}
+            onClick={() => setMenuOpen(false)}
+          >
             {item.label}<span aria-hidden="true">↗</span>
           </Link>
         ))}
-        <Link href="/events" onClick={() => setMenuOpen(false)}>
-          Events<span aria-hidden="true">↗</span>
-        </Link>
-        <Link href="/contact" onClick={() => setMenuOpen(false)}>
-          Contact<span aria-hidden="true">↗</span>
-        </Link>
-        <Link className="mobile-admissions" href="/admissions" onClick={() => setMenuOpen(false)}>
-          Admissions information<span aria-hidden="true">↗</span>
-        </Link>
       </nav>
     </>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { getSanitySiteSettings } from "@/lib/sanity-content";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,13 +21,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const settings = await getSanitySiteSettings();
+
   return (
     <html lang="en">
       <body>
-        <SiteHeader />
+        <SiteHeader settings={settings} />
         {children}
-        <SiteFooter />
+        <SiteFooter settings={settings} />
       </body>
     </html>
   );
