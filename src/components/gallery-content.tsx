@@ -136,7 +136,6 @@ export function GalleryContent({
             sizes="(max-width: 760px) 100vw, 55vw"
             loading="eager"
           />
-          <span>Nyamata High School <span aria-hidden="true">↗</span></span>
         </button>
       </section>
 
@@ -173,7 +172,7 @@ export function GalleryContent({
                   type="button"
                   className="gallery-collection-cover"
                   onClick={(event) => openPhotoById(cover.id, event.currentTarget)}
-                  aria-label={`View photograph: ${cover.caption}`}
+                  aria-label={`View photograph: ${cover.alt}`}
                 >
                   <Image
                     src={cover.src}
@@ -255,7 +254,7 @@ export function GalleryContent({
                 className="gallery-photo-button"
                 type="button"
                 onClick={(event) => openPhoto(index, event.currentTarget)}
-                aria-label={`View photograph: ${photo.caption}`}
+                aria-label={`View photograph: ${photo.alt}`}
               >
                 <Image
                   src={photo.src}
@@ -266,10 +265,6 @@ export function GalleryContent({
                 />
                 <span className="gallery-photo-open" aria-hidden="true">View photograph ↗</span>
               </button>
-              <figcaption>
-                <span>{photo.caption}</span>
-                <span>{getCollection(photo.collection)?.title}</span>
-              </figcaption>
             </figure>
           ))}
         </div>
@@ -291,7 +286,7 @@ export function GalleryContent({
                 type="button"
                 className="gallery-moment-image"
                 onClick={(event) => openPhotoById(photo.id, event.currentTarget)}
-                aria-label={`View photograph: ${photo.caption}`}
+                aria-label={`View photograph: ${photo.alt}`}
               >
                 <Image
                   src={photo.src}
@@ -301,10 +296,6 @@ export function GalleryContent({
                   sizes="(max-width: 760px) 86vw, 42vw"
                 />
               </button>
-              <figcaption>
-                <span>0{index + 1}</span>
-                {photo.featuredCaption ?? photo.caption}
-              </figcaption>
             </figure>
           ))}
         </div>
@@ -380,14 +371,6 @@ export function GalleryContent({
               >
                 <span aria-hidden="true">→</span>
               </button>
-            </div>
-            <div className="gallery-lightbox-caption">
-              <div>
-                <p>{getCollection(activePhoto.collection)?.title}</p>
-                <h2>{activePhoto.title}</h2>
-                <span>{activePhoto.caption}</span>
-              </div>
-              {activePhoto.capturedAt && <time dateTime={activePhoto.capturedAt}>{activePhoto.capturedAt}</time>}
             </div>
           </div>
         )}

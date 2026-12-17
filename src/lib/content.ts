@@ -141,9 +141,9 @@ export const ourSchoolContent = {
       description:
         "A foundation of learning, curiosity and knowledge for what comes next.",
       image: {
-        src: "/nyamata-academic-life.webp",
-        alt: "Two students seated together at a table during a school presentation.",
-        width: 1154,
+        src: "/nyamata-mathematics-class.webp",
+        alt: "A student works through mathematics on the chalkboard during a lesson.",
+        width: 1152,
         height: 768,
       },
       href: "/academics",
@@ -156,8 +156,8 @@ export const ourSchoolContent = {
       description:
         "Movement, teamwork and healthy competition are part of the wider student experience.",
       image: {
-        src: "/nyamata-basketball-practice.webp",
-        alt: "Two students playing basketball on an outdoor court.",
+        src: "/nyamata-basketball-game.webp",
+        alt: "Students play basketball on an outdoor court as classmates watch.",
         width: 1152,
         height: 768,
       },
@@ -216,9 +216,9 @@ export const ourSchoolContent = {
       description:
         "Learning is connected to participation and life in the wider community.",
       image: {
-        src: "/nyamata-students.webp",
-        alt: "Nyamata High School students standing together outdoors.",
-        width: 1365,
+        src: "/nyamata-student-community.webp",
+        alt: "A student smiling and posing inside a classroom.",
+        width: 1152,
         height: 768,
       },
       href: "/student-life",

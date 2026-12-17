@@ -41,7 +41,6 @@ function Portrait({
           <span>Portrait to be published</span>
         </div>
       )}
-      <figcaption>{profile?.fullName ?? "Official profile to be published"}</figcaption>
     </figure>
   );
 }
@@ -63,7 +62,6 @@ function GroupPhoto({ photo, title }: { photo: TeamGroupPhoto; title: string }) 
           <span>Official group photograph to be published</span>
         </div>
       )}
-      <figcaption>{photo.caption}</figcaption>
     </figure>
   );
 }
@@ -155,7 +153,6 @@ export function TeamContent({ directory }: { directory?: TeamDirectory }) {
             sizes="(max-width: 760px) 100vw, 58vw"
             preload
           />
-          <figcaption>Nyamata High School students</figcaption>
         </figure>
       </section>
 

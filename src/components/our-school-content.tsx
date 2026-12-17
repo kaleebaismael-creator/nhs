@@ -14,7 +14,6 @@ export function OurSchoolContent() {
             height={ourSchoolContent.introduction.image.height}
             sizes="(max-width: 760px) 100vw, 48vw"
           />
-          <figcaption>Students are at the heart of the school community.</figcaption>
         </figure>
         <div className="our-school-introduction-copy">
           <p className="our-school-kicker"><span>01</span> Who we are</p>
@@ -61,7 +60,6 @@ export function OurSchoolContent() {
             height={ourSchoolContent.philosophy.image.height}
             sizes="(max-width: 760px) 100vw, 52vw"
           />
-          <figcaption>Students share a joyful moment beside the classroom windows.</figcaption>
         </figure>
       </section>
 
@@ -145,7 +143,6 @@ export function OurSchoolContent() {
             height={ourSchoolContent.future.image.height}
             sizes="(max-width: 760px) 100vw, 52vw"
           />
-          <figcaption>Reviewing ideas and information together.</figcaption>
         </figure>
         <div className="our-school-future-copy">
           <p className="our-school-kicker"><span>07</span> Looking ahead</p>

@@ -123,7 +123,6 @@ export function ContactContent({
             sizes="(max-width: 760px) 100vw, 56vw"
             preload
           />
-          <figcaption>Nyamata High School community</figcaption>
         </figure>
       </section>
 

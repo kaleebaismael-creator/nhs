@@ -14,7 +14,6 @@ export function StudentLifeContent() {
             height={studentLifeContent.dayBoarding.image.height}
             sizes="(max-width: 760px) 88vw, 46vw"
           />
-          <figcaption>Learning and friendship, side by side.</figcaption>
         </figure>
         <div className="student-life-day-copy">
           <p className="student-life-kicker">Day &amp; boarding</p>
@@ -97,7 +96,6 @@ export function StudentLifeContent() {
             height={studentLifeContent.speech.image.height}
             sizes="(max-width: 760px) 88vw, 54vw"
           />
-          <figcaption>A speaker presenting from behind a podium.</figcaption>
         </figure>
       </section>
 

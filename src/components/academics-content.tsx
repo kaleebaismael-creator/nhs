@@ -85,7 +85,6 @@ export function AcademicsContent({
           height={768}
           sizes="(max-width: 700px) 88vw, 78vw"
         />
-        <figcaption>Nyamata High School students displaying their certificates.</figcaption>
       </figure>
     </div>
   );

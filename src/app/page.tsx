@@ -226,7 +226,7 @@ export default function Home() {
             sizes="100vw"
             className="home-pathways-stage-image"
           />
-          <figcaption className="home-pathways-stage-caption">
+          <div className="home-pathways-stage-caption">
             <div className="home-pathways-heading">
               <div>
                 <div className="home-section-kicker home-section-kicker-light">
@@ -240,7 +240,7 @@ export default function Home() {
                 </h2>
               </div>
             </div>
-          </figcaption>
+          </div>
         </figure>
 
         <div className="home-pathways-inner">

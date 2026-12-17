@@ -57,7 +57,6 @@ export function AdmissionsContent({
             sizes="(max-width: 760px) 100vw, 56vw"
             preload
           />
-          <figcaption>Nyamata High School</figcaption>
         </figure>
       </section>
 
@@ -89,7 +88,6 @@ export function AdmissionsContent({
             height={admissionsContent.welcome.image.height}
             sizes="(max-width: 760px) 88vw, 47vw"
           />
-          <figcaption>A community committed to learning and growth.</figcaption>
         </figure>
         <div className="admissions-welcome-copy">
           <p className="admissions-eyebrow"><span aria-hidden="true" />{admissionsContent.welcome.eyebrow}</p>
@@ -211,7 +209,6 @@ export function AdmissionsContent({
             height={admissionsContent.dayBoarding.image.height}
             sizes="(max-width: 760px) 88vw, 50vw"
           />
-          <figcaption>Find your place at Nyamata.</figcaption>
         </figure>
       </section>
 

@@ -170,7 +170,6 @@ export function NewsContent({
             height={768}
             sizes="(max-width: 760px) 100vw, 48vw"
           />
-          <figcaption>Every perspective adds something to the story.</figcaption>
         </figure>
         <div className="news-voices-copy">
           <p className="news-kicker">People, perspective, belonging</p>

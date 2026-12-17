@@ -104,7 +104,6 @@ async function NewsArticleContent({ params }: Props) {
             sizes="(max-width: 760px) 100vw, 88vw"
             preload
           />
-          <figcaption>{story.image.alt}</figcaption>
         </figure>
 
         <div className="news-article-layout">
